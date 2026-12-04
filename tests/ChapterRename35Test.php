@@ -54,6 +54,8 @@ final class ChapterRename35Test extends TestCase
         $this->db->run("INSERT INTO projects (id, owner_id, title) VALUES ('p1', 'a1', 'Novel')");
         $this->db->run("INSERT INTO chapter_synopses (id, project_id, slug, title) VALUES ('s1', 'p1', 'outline-1', 'Chapter One')");
         $this->db->run("INSERT INTO chapter_synopses (id, project_id, slug, title) VALUES ('s2', 'p1', 'outline-2', 'Chapter Two')");
+        $this->db->run("INSERT INTO content_objects (id, type, slug, owner_id) VALUES ('s1', 'chapter_synopsis', 'outline-1', 'a1')");
+        $this->db->run("INSERT INTO content_objects (id, type, slug, owner_id) VALUES ('s2', 'chapter_synopsis', 'outline-2', 'a1')");
         $this->db->run("INSERT INTO chapters (id, project_id, chapter_synopsis_id, slug) VALUES ('c1', 'p1', 's1', 'ch1')");
         $this->db->run("INSERT INTO content_objects (id, type, slug, owner_id) VALUES ('c1', 'chapter', 'ch1', 'a1')");
         $this->db->run("INSERT INTO content_revisions (id, object_id, title, body, author_id) VALUES ('r1', 'c1', 'Chapter One', 'body', 'a1')");
@@ -167,8 +169,9 @@ final class ChapterRename35Test extends TestCase
     public function testOutlineEditShowsMutedLineWithHintAndChapterLink(): void
     {
         $editBody = $this->synopses()->edit($this->owner, 'p1', 'outline-1')->body();
-        $this->assertStringContainsString('name="title"', $editBody, 'D: forms=' . substr_count($editBody, '<form') . ' len=' . strlen($editBody) . ' titlePos=' . var_export(strpos($editBody, 'name="title"'), true) . ' hintPos=' . var_export(strpos($editBody, 'Outline address'), true) . ' slugInputPos=' . var_export(strpos($editBody, 'id="slug"'), true));
-        $this->assertStringContainsString('Outline address: outline-1', $editBody, 'E: hint rendered');
+        $this->assertStringContainsString('name="title"', $editBody, 'D: title input renders');
+        $this->assertStringContainsString('class="muted"', $editBody, 'C: muted line present');
+        $this->assertStringContainsString('Outline address: outline-1', $editBody, 'E: hint rendered with slug');
         $this->assertStringContainsString('/writing/p1/chapters/ch1/edit', $editBody, 'E: hint links to the assigned chapter edit page');
     }
 
