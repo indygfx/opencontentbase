@@ -233,11 +233,13 @@ final class ChapterAccessTest extends TestCase
         $this->assertStringNotContainsString('/summary', $response->body());
     }
 
-    public function testEditPageHasNoTitleInput(): void
+    public function testEditPageHasEditableNameInputWithSynopsisTitle(): void
     {
+        // prompt 35: name + slug live together on the chapter edit form
         $this->createChapter($this->owner, 'chapter-1', 'First outline');
         $response = $this->controller->edit($this->owner, 'p1', 'chapter-1');
-        $this->assertStringNotContainsString('name="title"', $response->body());
+        $this->assertStringContainsString('name="title"', $response->body());
+        $this->assertStringContainsString('value="First outline"', $response->body(), 'name field shows the assigned synopsis title');
     }
 
     public function testUpdateCanReassignSynopsis(): void

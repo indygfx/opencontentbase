@@ -169,7 +169,7 @@ final class ChapterRename35Test extends TestCase
         $this->assertStringContainsString('name="slug"', $createBody, 'CREATE still has the editable slug input');
         // outline entry without an assigned chapter: plain text hint, no link
         $editBody2 = $this->synopses()->edit($this->owner, 'p1', 'outline-2')->body();
-        $this->assertStringNotContainsString('/chapters/', $editBody2);
+        $this->assertStringNotContainsString('href="/writing/p1/chapters/', $editBody2, 'no chapter link without an assigned chapter');
         $this->assertStringContainsString('Outline address: outline-2', $editBody2);
     }
 
