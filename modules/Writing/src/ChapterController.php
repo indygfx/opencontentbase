@@ -192,7 +192,7 @@ final class ChapterController
         }
         $currentSynopsis = $this->synopses->findSynopsisRow($projectId, $currentSynopsisId);
         $summaryText = (string)($currentSynopsis['summary_text'] ?? '');
-        $this->db->transaction(function (Database $db) use ($chapter, $newSlug, $newSynopsisId, $newTitle, $summaryText, $body, $user): void {
+        $this->db->transaction(function (Database $db) use ($chapter, $newSlug, $newSynopsisId, $newTitle, $summaryText, $body, $user, $titleInput): void {
             if ($newSlug !== (string)$chapter['slug']) {
                 $db->run(
                     'UPDATE content_objects SET slug = ? WHERE id = ?',
