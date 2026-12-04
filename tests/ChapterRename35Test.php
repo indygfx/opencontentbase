@@ -160,11 +160,11 @@ final class ChapterRename35Test extends TestCase
     public function testOutlineEditShowsMutedSlugLineNotAnInput(): void
     {
         $editBody = $this->synopses()->edit($this->owner, 'p1', 'outline-1')->body();
-        $this->assertStringNotContainsString('name="slug"', $editBody, 'no slug input on the outline EDIT view');
-        $this->assertStringNotContainsString('readonly', $editBody);
-        $this->assertStringContainsString('class="muted"', $editBody);
-        $this->assertStringContainsString('Outline address: outline-1', $editBody);
-        $this->assertStringContainsString('/writing/p1/chapters/ch1/edit', $editBody, 'hint links to the assigned chapter page');
+        $this->assertStringNotContainsString('name="slug"', $editBody, 'A: no slug input on the outline EDIT view');
+        $this->assertStringNotContainsString('id="slug"', $editBody, 'B: no slug input element at all on EDIT');
+        $this->assertStringContainsString('class="muted"', $editBody, 'C: muted line present');
+        $this->assertStringContainsString('Outline address: outline-1', $editBody, 'D: outline address with slug rendered');
+        $this->assertStringContainsString('/writing/p1/chapters/ch1/edit', $editBody, 'E: hint links to the assigned chapter page');
         $createBody = $this->synopses()->create($this->owner, 'p1')->body();
         $this->assertStringContainsString('name="slug"', $createBody, 'CREATE still has the editable slug input');
         // outline entry without an assigned chapter: plain text hint, no link

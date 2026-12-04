@@ -110,7 +110,9 @@ final class EditorPolish31Test extends TestCase
         $this->assertSame(200, $response->status());
         $this->assertSame('application/json; charset=utf-8', $response->header('Content-Type'));
         $this->assertNull($response->header('Location'), 'JSON branch must not redirect');
-        $this->assertSame(['ok' => true], json_decode($response->body(), true));
+        $data = json_decode($response->body(), true);
+        $this->assertTrue($data['ok']);
+        $this->assertSame('/writing/p1/chapters/ch1', $data['url'], 'prompt 35: draft save always returns the canonical URL');
         // the draft was actually persisted (existing save logic reused)
         $row = $this->db->one("SELECT body FROM content_revisions WHERE object_id = 'c1' ORDER BY created_at DESC LIMIT 1");
         $this->assertSame('draft text', $row['body']);
