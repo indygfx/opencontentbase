@@ -222,6 +222,32 @@ photo (> 5 MB) -> friendly size error, NOTHING sent, text still there ->
 remove image -> preview placeholder returns, text still there -> save ->
 image persisted.
 
+## Chapter rename in one place (prompt 35)
+
+- The chapter edit form carries **Name + Slug together** (Name = the assigned
+  outline entry's title, editable; Slug editable as before). Saving (form save
+  AND draft save - same action) updates synopsis title, slug and content in one
+  transaction. Empty name = validation error, no partial save.
+- **Draft save returns the canonical URL**: the JSON branch always answers
+  `{ok:true, url:"/writing/{id}/chapters/{newSlug}"}`; the client moves the form
+  action and `history.replaceState` to it - a rename via draft save can never
+  leave the next save targeting the stale old slug (which 404s). No reload,
+  caret/content untouched. Other slug-bearing links on the already-rendered
+  page (chapter list, breadcrumbs, image URLs) stay stale until the next full
+  load - documented behavior.
+- The outline (synopsis) form shows its OWN slug as a **muted plain-text line**
+  ("Outline address: {slug} - ... chapter page") with a link to the assigned
+  chapter's edit page - no readonly input anymore, and the value is not part
+  of the submitted form data. On CREATE the slug input stays editable (it is
+  genuinely settable exactly once there).
+- Old chapter-slug URLs 404 permanently after a rename - deliberate, no aliases.
+
+**Manual checklist (phone-friendly):** open a chapter's edit form -> change Name
+AND Slug -> draft save -> toast, address bar shows the new slug (a refresh
+lands there) -> form save -> everything persisted -> the outline list shows the
+new name -> the outline edit view shows the grey "Outline address" line with
+the hint instead of an input.
+
 ## Architecture
 
 - **Generic content objects**: `content_objects` (UUID, `type`, `slug`) instead of a fixed `pages` table in the core; modules bring their own tables.

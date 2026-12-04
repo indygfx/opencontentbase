@@ -307,4 +307,7 @@ return [
     'image_type_invalid' => 'Unsupported image type - please use JPEG, PNG, WebP or GIF.',
     'image_uploaded' => 'Image uploaded.',
     'image_removed' => 'Image removed.',
+    'chapter_name_hint' => 'The chapter\'s displayed name - editable here, together with the slug.',
+    'synopsis_slug_hint' => 'Outline address: {slug} - the chapter\'s name and address are edited on the {link}.',
+    'synopsis_slug_link' => 'chapter page',
 ];

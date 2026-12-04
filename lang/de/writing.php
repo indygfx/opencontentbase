@@ -307,4 +307,7 @@ return [
     'image_type_invalid' => 'Nicht unterstützter Bildtyp - bitte JPEG, PNG, WebP oder GIF verwenden.',
     'image_uploaded' => 'Bild hochgeladen.',
     'image_removed' => 'Bild entfernt.',
+    'chapter_name_hint' => 'Angezeigter Name des Kapitels - hier zusammen mit dem Slug bearbeitbar.',
+    'synopsis_slug_hint' => 'Outliner-Adresse: {slug} - Name und Adresse des Kapitels werden auf der {link} bearbeitet.',
+    'synopsis_slug_link' => 'Kapitelseite',
 ];

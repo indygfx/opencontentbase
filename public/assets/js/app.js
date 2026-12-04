@@ -564,6 +564,15 @@
                 }
                 if (res.status === 200 && res.data.ok) {
                     if (window.cbClearRescue) { window.cbClearRescue(); }
+                    // prompt 35 (Scout 1 fix): the server always returns the
+                    // canonical chapter URL - move the form action + address bar
+                    // so the next save cannot target a stale pre-rename slug
+                    if (res.data.url && form.id === 'chapter-form') {
+                        form.setAttribute('action', res.data.url);
+                        if (window.history && window.history.replaceState) {
+                            window.history.replaceState(null, '', res.data.url);
+                        }
+                    }
                     toast(btn.dataset.msgSaved);
                 } else {
                     toast((res.data.errors || []).join(' ') || btn.dataset.msgFailed);

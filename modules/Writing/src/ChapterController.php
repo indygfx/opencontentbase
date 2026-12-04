@@ -138,6 +138,9 @@ final class ChapterController
         $synopsisId = trim((string)($_POST['synopsis_id'] ?? ''));
         $newSlug = slugify(trim((string)($_POST['slug'] ?? '')) ?: (string)$chapter['slug']);
         $body = (string)($_POST['body'] ?? '');
+        // prompt 35: the chapter edit form carries the name (synopsis title) next
+        // to the slug - both are updated in the same transaction below
+        $titleInput = array_key_exists('title', $_POST) ? trim((string)$_POST['title']) : null;
         if ($synopsisId !== $currentSynopsisId) {
             $synopsis = $synopsisId === '' ? null : $this->synopses->findSynopsisRow($projectId, $synopsisId);
             if ($synopsis === null) {
@@ -160,6 +163,18 @@ final class ChapterController
         } else {
             $newSynopsisId = $currentSynopsisId;
             $newTitle = (string)$chapter['title'];
+        }
+        // prompt 35: validate the posted name like the synopsis form does
+        // (required, maxlength 200 via the input; server enforces non-empty)
+        if ($titleInput !== null && $titleInput === '') {
+            if ($this->wantsJson()) {
+                return $this->jsonError(t('writing', 'error_title_empty'));
+            }
+            return $this->editError($user, $projectId, $slug, $newSlug, $body,
+                t('writing', 'error_title_empty'), null, true);
+        }
+        if ($titleInput !== null) {
+            $newTitle = $titleInput; // applies to the synopsis selected in THIS submit
         }
         if ($newSlug !== $slug) {
             $error = $this->validate($newSlug);
@@ -189,6 +204,10 @@ final class ChapterController
                 'UPDATE chapters SET chapter_synopsis_id = ? WHERE id = ?',
                 [$newSynopsisId, (string)$chapter['id']]
             );
+            if ($titleInput !== null && $newSynopsisId !== '') {
+                // prompt 35: rename the assigned synopsis (= the chapter's displayed name)
+                $db->run('UPDATE chapter_synopses SET title = ? WHERE id = ?', [$newTitle, $newSynopsisId]);
+            }
             $db->run(
                 'INSERT INTO content_revisions (id, object_id, title, summary, body, author_id) VALUES (?, ?, ?, ?, ?, ?)',
                 [\Core\Auth::uuid4(), (string)$chapter['object_id'], $newTitle,
@@ -196,8 +215,11 @@ final class ChapterController
             );
         });
         if ($this->wantsJson()) {
+            // prompt 35 (Scout 1 fix): ALWAYS return the canonical chapter URL, so a
+            // draft save after a slug rename lets the client move the form action -
+            // the next save can never target the stale old slug (which would 404)
             return new Response(
-                (string)json_encode(['ok' => true]),
+                (string)json_encode(['ok' => true, 'url' => '/writing/' . $projectId . '/chapters/' . rawurlencode($newSlug)]),
                 200,
                 ['Content-Type' => 'application/json; charset=utf-8']
             );

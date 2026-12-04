@@ -307,4 +307,7 @@ return [
     'image_type_invalid' => 'Type d’image non pris en charge - utilisez JPEG, PNG, WebP ou GIF.',
     'image_uploaded' => 'Image téléversée.',
     'image_removed' => 'Image supprimée.',
+    'chapter_name_hint' => 'Nom affiché du chapitre - modifiable ici, avec le slug.',
+    'synopsis_slug_hint' => 'Adresse du plan : {slug} - le nom et l\'adresse du chapitre se modifient sur la {link}.',
+    'synopsis_slug_link' => 'page du chapitre',
 ];

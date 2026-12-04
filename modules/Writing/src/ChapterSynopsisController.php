@@ -86,6 +86,20 @@ final class ChapterSynopsisController
         ]);
     }
 
+    /** Slug of the chapter assigned to this outline entry (if any) - for the hint link. */
+    private function assignedChapterSlug(string $projectId, string $synopsisId): ?string
+    {
+        if ($synopsisId === '') {
+            return null;
+        }
+        $row = $this->db->one(
+            'SELECT o.slug FROM chapters c JOIN content_objects o ON o.id = c.id
+             WHERE c.project_id = ? AND c.chapter_synopsis_id = ? LIMIT 1',
+            [$projectId, $synopsisId]
+        );
+        return $row === null ? null : (string)$row['slug'];
+    }
+
     public function edit(User $user, string $projectId, string $slug): Response
     {
         $synopsis = $this->findSynopsis($projectId, $slug);
@@ -99,6 +113,7 @@ final class ChapterSynopsisController
             'synopsis' => $synopsis,
             'isEdit' => true,
             'error' => null,
+            'assignedChapterSlug' => $this->assignedChapterSlug($projectId, (string)$synopsis['id']),
         ]);
     }
 
@@ -267,6 +282,9 @@ final class ChapterSynopsisController
             'synopsis' => ['slug' => $slugInput, 'title' => $title, 'summary_text' => $summary],
             'isEdit' => $slug !== null,
             'error' => $error,
+            'assignedChapterSlug' => $slug !== null
+                ? $this->assignedChapterSlug($projectId, (string)($this->findSynopsis($projectId, $slug)['id'] ?? ''))
+                : null,
         ], 422);
     }
 

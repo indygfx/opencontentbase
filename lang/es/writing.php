@@ -307,4 +307,7 @@ return [
     'image_type_invalid' => 'Tipo de imagen no compatible: usa JPEG, PNG, WebP o GIF.',
     'image_uploaded' => 'Imagen subida.',
     'image_removed' => 'Imagen eliminada.',
+    'chapter_name_hint' => 'Nombre mostrado del capítulo: editable aquí, junto con el slug.',
+    'synopsis_slug_hint' => 'Dirección del esquema: {slug} - el nombre y la dirección del capítulo se editan en la {link}.',
+    'synopsis_slug_link' => 'página del capítulo',
 ];

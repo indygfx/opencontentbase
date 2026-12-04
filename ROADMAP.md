@@ -184,6 +184,13 @@ upload/remove answer JSON only (success {ok,url,version} / 422 {errors}), the
 re-render error path is removed, client-side pre-validation (type + 5 MB)
 runs before any request. SW VERSION v12.
 
+**Done:** prompt 35 - chapter rename in one place: Name (synopsis title) + Slug
+editable together on the chapter edit form, saved in one transaction (form and
+draft save); draft-save JSON always returns the canonical URL and the client
+moves form action + history (Scout-1 stale-slug 404 fixed); outline form shows
+its own slug as muted plain text with a hint link instead of a readonly input.
+SW VERSION v13.
+
 **Done:** prompt 24 - story header shows the sharing avatar stack next to the
 title (same partial/mechanics as the overview; links to setup for the owner,
 no stack without members) and users can upload their own avatar on `/profile`
