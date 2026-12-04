@@ -161,6 +161,7 @@ final class ChapterRename35Test extends TestCase
 
     public function testOutlineEditShowsMutedSlugLineNotAnInput(): void
     {
+        $editBody = $this->synopses()->edit($this->owner, 'p1', 'outline-1')->body();
         $this->assertStringNotContainsString('name="slug"', $editBody, 'A: no slug input name on outline EDIT');
         $this->assertStringNotContainsString('id="slug"', $editBody, 'B: no slug input element on EDIT');
     }
