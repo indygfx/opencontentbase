@@ -33,7 +33,7 @@
         </select>
         <?php /* prompt 35: chapter name (synopsis title) + slug together on one form */ ?>
         <label for="chapter-title"><?= e(t('pages', 'title_label')) ?> <small class="muted"><?= e(t('writing', 'chapter_name_hint')) ?></small></label>
-        <input id="chapter-title" name="title" value="<?= e((string)($synopsis['title'] ?? $chapter['title'])) ?>" required maxlength="200">
+        <input id="chapter-title" name="title" value="<?= e((string)($synopsis['title'] ?? $chapter['title'] ?? '')) ?>" required maxlength="200">
         <label for="slug"><?= e(t('pages', 'slug_label')) ?> <small class="muted"><?= e(t('writing', 'slug_from_outline_hint')) ?></small></label>
         <input id="slug" name="slug" value="<?= e($chapter['slug'] ?? '') ?>" placeholder="automatic" pattern="[a-z0-9-]*" title="a-z, 0-9, hyphen; leave empty to derive automatically">
         <label for="body"><?= e(t('writing', 'body_chapter_label')) ?></label>
