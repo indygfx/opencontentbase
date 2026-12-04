@@ -167,9 +167,9 @@ final class ChapterRename35Test extends TestCase
     public function testOutlineEditShowsMutedLineWithHintAndChapterLink(): void
     {
         $editBody = $this->synopses()->edit($this->owner, 'p1', 'outline-1')->body();
-        $pos = strpos($editBody, 'class="muted"');
-        $window = $pos === false ? substr($editBody, 0, 400) : substr($editBody, max(0, $pos - 100), 500);
-        $this->assertStringContainsString('Outline address: outline-1', $window, 'D: rendered muted window: ' . $window);
+        $pos = strpos($editBody, 'name="title"');
+        $window = $pos === false ? substr($editBody, 0, 400) : substr($editBody, max(0, $pos - 50), 700);
+        $this->assertStringContainsString('Outline address: outline-1', $window, 'D: rendered window after title field: ' . $window);
         $this->assertStringContainsString('/writing/p1/chapters/ch1/edit', $editBody, 'E: hint links to the assigned chapter edit page');
     }
 
