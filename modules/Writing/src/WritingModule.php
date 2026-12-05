@@ -81,7 +81,7 @@ final class WritingModule implements ModuleInterface
             ['method' => 'POST', 'pattern' => '/writing/{id}/synopses', 'handler' => fn ($params, $user) => $sy->store($user, $params['id']), 'roles' => ['user']],
             ['method' => 'GET', 'pattern' => '/writing/{id}/synopses/{slug}', 'handler' => fn ($params, $user) => $sy->show($user, $params['id'], $params['slug']), 'roles' => ['user']],
             ['method' => 'GET', 'pattern' => '/writing/{id}/synopses/{slug}/edit', 'handler' => fn ($params, $user) => $sy->edit($user, $params['id'], $params['slug']), 'roles' => ['user']],
-                        ['method' => 'POST', 'pattern' => '/writing/{id}/synopses/reorder', 'handler' => fn ($params, $user) => $syn->reorder($user, $params['id']), 'roles' => ['user']],
+                        ['method' => 'POST', 'pattern' => '/writing/{id}/synopses/reorder', 'handler' => fn ($params, $user) => $sy->reorder($user, $params['id']), 'roles' => ['user']],
 ['method' => 'POST', 'pattern' => '/writing/{id}/synopses/{slug}', 'handler' => fn ($params, $user) => $sy->update($user, $params['id'], $params['slug']), 'roles' => ['user']],
             ['method' => 'POST', 'pattern' => '/writing/{id}/synopses/{slug}/delete', 'handler' => fn ($params, $user) => $sy->destroy($user, $params['id'], $params['slug']), 'roles' => ['user']],
             ['method' => 'GET', 'pattern' => '/writing/{id}/characters/new', 'handler' => fn ($params, $user) => $ca->create($user, $params['id']), 'roles' => ['user']],
