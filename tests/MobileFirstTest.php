@@ -157,10 +157,10 @@ final class MobileFirstTest extends TestCase
         $tables = 0;
         foreach ($files as $file) {
             $source = (string)file_get_contents($file);
-            $tables += substr_count($source, '<table>');
+            $tables += substr_count($source, '<table');
             $this->assertSame(
-                substr_count($source, '<table>'),
-                substr_count($source, '<div class="table-scroll"><table>'),
+                substr_count($source, '<table'),
+                substr_count($source, '<div class="table-scroll"><table'),
                 $file . ': every <table> must sit inside a .table-scroll wrapper'
             );
         }
@@ -185,7 +185,7 @@ final class MobileFirstTest extends TestCase
             new ContentRenderer($this->db, new ModuleRegistry())
         );
         $body = $controller->show($this->admin, 'p1')->body();
-        $this->assertStringContainsString('<div class="table-scroll"><table>', $body);
+        $this->assertStringContainsString('<div class="table-scroll"><table', $body);
         // prompt 23: the dashboard's graph/export/setup actions moved into the
         // story header menu (covered by DefaultThemePolishTest); the table is
         // still wrapped

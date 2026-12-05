@@ -520,9 +520,9 @@ final class WritingController
         foreach ($tables as $urlType => $table) {
             // prompt 36: story pages in the ONE story order (synopsis position)
             $sql = $table === 'chapters'
-                ? "SELECT o.slug FROM content_objects o JOIN chapters c ON c.id = o.id
+                ? "SELECT c.slug FROM chapters c
                     LEFT JOIN chapter_synopses s ON s.id = c.chapter_synopsis_id
-                    WHERE o.type = 'chapter' AND c.project_id = ? ORDER BY s.position ASC, o.slug ASC"
+                    WHERE c.project_id = ? ORDER BY s.position ASC, c.slug ASC"
                 : "SELECT slug FROM {$table} WHERE project_id = ? ORDER BY slug";
             foreach ($this->db->all($sql, [$id]) as $row) {
                 $urls[] = $base . '/' . $urlType . '/' . rawurlencode((string)$row['slug']);
