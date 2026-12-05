@@ -117,6 +117,69 @@ final class ChapterSynopsisController
         ]);
     }
 
+    /**
+     * Prompt 36: outline reorder - receives the FULL ordered synopsis id list
+     * (ids[] form field), normalizes positions to 1..n in one transaction.
+     * Foreign ids -> 404 (established guard). Fetch-only: JSON {ok:true}.
+     */
+    public function reorder(User $user, string $projectId): Response
+    {
+        if ($this->findProject($projectId) === null || !$this->access->canEdit($user, $projectId)) {
+            return $this->notFound($user);
+        }
+        $ids = $_POST['ids'] ?? [];
+        if (!is_array($ids) || $ids === []) {
+            return $this->reorderFail($user, $projectId, t('writing', 'reorder_failed'));
+        }
+        $ids = array_values(array_map('strval', $ids));
+        $owned = [];
+        foreach ($this->db->all('SELECT id FROM chapter_synopses WHERE project_id = ?', [$projectId]) as $row) {
+            $owned[(string)$row['id']] = true;
+        }
+        foreach ($ids as $id) {
+            if (!isset($owned[$id])) {
+                return $this->notFound($user); // foreign id
+            }
+        }
+        $this->db->transaction(function (Database $db) use ($projectId, $ids, $owned): void {
+            $pos = 1;
+            foreach ($ids as $id) {
+                $db->run('UPDATE chapter_synopses SET position = ? WHERE id = ? AND project_id = ?', [$pos++, $id, $projectId]);
+            }
+            // unlisted synopses keep their relative order behind the listed ones
+            foreach ($db->all('SELECT id, position FROM chapter_synopses WHERE project_id = ? ORDER BY position ASC', [$projectId]) as $row) {
+                if (!isset($owned[(string)$row['id']]) || in_array((string)$row['id'], $ids, true)) {
+                    continue;
+                }
+                $db->run('UPDATE chapter_synopses SET position = ? WHERE id = ?', [$pos++, (string)$row['id']]);
+            }
+        });
+        return $this->reorderOk($user, $projectId);
+    }
+
+    private function reorderOk(User $user, string $projectId): Response
+    {
+        if ($this->wantsJson()) {
+            return new Response((string)json_encode(['ok' => true]), 200, ['Content-Type' => 'application/json; charset=utf-8']);
+        }
+        return Response::redirect('/writing/' . rawurlencode($projectId));
+    }
+
+    private function reorderFail(User $user, string $projectId, string $message): Response
+    {
+        if ($this->wantsJson()) {
+            return new Response((string)json_encode(['ok' => false, 'errors' => [$message]]), 422, ['Content-Type' => 'application/json; charset=utf-8']);
+        }
+        return Response::redirect('/writing/' . rawurlencode($projectId));
+    }
+
+    private function wantsJson(): bool
+    {
+        $accept = (string)($_SERVER['HTTP_ACCEPT'] ?? '');
+        return str_contains($accept, 'application/json')
+            || (string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'XMLHttpRequest';
+    }
+
     public function update(User $user, string $projectId, string $slug): Response
     {
         $synopsis = $this->findSynopsis($projectId, $slug);
@@ -180,7 +243,7 @@ final class ChapterSynopsisController
                 'SELECT s.id, s.title FROM chapter_synopses s
                  WHERE s.project_id = ?
                    AND (s.id = ? OR NOT EXISTS (SELECT 1 FROM chapters c WHERE c.chapter_synopsis_id = s.id))
-                 ORDER BY s.created_at ASC, s.title ASC',
+                 ORDER BY s.position ASC, s.title ASC',
                 [$projectId, $extraId ?? '']
             )
         );

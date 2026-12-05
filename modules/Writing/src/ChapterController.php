@@ -128,6 +128,82 @@ final class ChapterController
         ]);
     }
 
+    /**
+     * Prompt 36: chapter reorder - receives the FULL ordered chapter id list.
+     * The chapters' assigned synopses are renumbered in that new order (the
+     * outline re-sorts IN PARALLEL - one story order). Unassigned-anchor rule:
+     * an unassigned synopsis stays attached behind the predecessor it had before
+     * (entries without a predecessor stay at the front).
+     */
+    public function reorder(User $user, string $projectId): Response
+    {
+        if ($this->findProject($projectId) === null || !$this->access->canEdit($user, $projectId)) {
+            return $this->notFound($user);
+        }
+        $ids = $_POST['ids'] ?? [];
+        if (!is_array($ids) || $ids === []) {
+            if ($this->wantsJson()) {
+                return $this->jsonError(t('writing', 'reorder_failed'));
+            }
+            return Response::redirect('/writing/' . rawurlencode($projectId));
+        }
+        $ids = array_values(array_map('strval', $ids));
+        $chapterRows = [];
+        foreach ($this->db->all('SELECT id, chapter_synopsis_id FROM chapters WHERE project_id = ?', [$projectId]) as $row) {
+            $chapterRows[(string)$row['id']] = (string)$row['chapter_synopsis_id'];
+        }
+        $assignedNew = [];
+        foreach ($ids as $id) {
+            if (!isset($chapterRows[$id])) {
+                return $this->notFound($user); // foreign id
+            }
+            $assignedNew[] = $chapterRows[$id];
+        }
+        // current full synopsis order (old positions) + predecessor map
+        $all = $this->db->all(
+            'SELECT id FROM chapter_synopses WHERE project_id = ? ORDER BY position ASC, title ASC',
+            [$projectId]
+        );
+        $oldOrder = array_map(fn (array $r): string => (string)$r['id'], $all);
+        $pred = [];
+        $prev = null;
+        foreach ($oldOrder as $sid) {
+            $pred[$sid] = $prev;
+            $prev = $sid;
+        }
+        $assignedSet = array_fill_keys($assignedNew, true);
+        // build the final order: unassigned anchored behind their old predecessor
+        $final = [];
+        foreach ($oldOrder as $sid) {
+            if (!isset($assignedSet[$sid]) && $pred[$sid] === null) {
+                $final[] = $sid; // no predecessor -> stays at the front
+            }
+        }
+        foreach ($assignedNew as $sid) {
+            $final[] = $sid;
+            foreach ($oldOrder as $uid) {
+                if (!isset($assignedSet[$uid]) && ($pred[$uid] ?? null) === $sid) {
+                    $final[] = $uid; // attached behind its old predecessor
+                }
+            }
+        }
+        foreach ($oldOrder as $sid) { // safety net: nothing lost
+            if (!in_array($sid, $final, true)) {
+                $final[] = $sid;
+            }
+        }
+        $this->db->transaction(function (Database $db) use ($projectId, $final): void {
+            $pos = 1;
+            foreach ($final as $sid) {
+                $db->run('UPDATE chapter_synopses SET position = ? WHERE id = ? AND project_id = ?', [$pos++, $sid, $projectId]);
+            }
+        });
+        if ($this->wantsJson()) {
+            return new Response((string)json_encode(['ok' => true]), 200, ['Content-Type' => 'application/json; charset=utf-8']);
+        }
+        return Response::redirect('/writing/' . rawurlencode($projectId));
+    }
+
     public function update(User $user, string $projectId, string $slug): Response
     {
         $chapter = $this->findChapter($projectId, $slug);

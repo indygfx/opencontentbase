@@ -248,6 +248,42 @@ lands there) -> form save -> everything persisted -> the outline list shows the
 new name -> the outline edit view shows the grey "Outline address" line with
 the hint instead of an input.
 
+## ONE story order - drag & drop sorting (prompt 36)
+
+- **Single authority:** `chapter_synopses.position` (integer, migration v17,
+  initialized from the previous default order). Chapters have NO position of
+  their own - every chapter list derives its order via the assigned synopsis,
+  so outline order and chapter order can never diverge. The outline list shows
+  ALL entries (assigned + unassigned) by position.
+- **Endpoints:** `POST /writing/{id}/synopses/reorder` (full ordered synopsis
+  id list -> positions normalized 1..n) and `POST /writing/{id}/chapters/reorder`
+  (full ordered chapter id list -> the assigned synopses are renumbered in that
+  order = the outline re-sorts IN PARALLEL). Both: members only, foreign ids
+  404, JSON `{ok:true}`, no reloads.
+- **Unassigned-anchor rule:** when the chapter list is re-sorted, an unassigned
+  synopsis keeps following the predecessor it had before (e.g. order A, X, B
+  with X unassigned; chapters A,B re-sorted to B,A -> result B, A, X). Entries
+  with no predecessor stay at the front.
+- **Drag & drop:** one unified pointer-events implementation (mouse + touch;
+  no HTML5 dragstart). Each row has a ⠿ handle (44px) - not whole-row dragging.
+  Hold 200 ms before the drag starts (quick taps still open the row, scrolling
+  stays natural); while dragging: placeholder gap at the insertion point,
+  autoscroll within 60 px of the viewport edge (14 px/move), iOS selection and
+  callout suppressed (`user-select`/`-webkit-touch-callout`/`touch-action`).
+  Optimistic DOM reorder; revert + toast on failure. Handles are hidden in
+  offline mode (write action).
+- **Fallback:** every row also has ↑/↓ buttons (44px, aria-labels) that swap
+  with the neighbor and send the same full order - keyboard/screen-reader and
+  reliability fallback.
+- **Consequences:** export ZIP lists chapters in story order; the offline
+  manifest lists story pages in story order.
+
+**Manual phone checklist:** hold a handle -> row lifts -> drag across several
+rows with autoscroll at the screen edge -> drop -> outline AND chapter list
+show the new order -> reload -> persisted -> drag in the other list -> both
+stay consistent -> ↑/↓ buttons work -> export ZIP follows the story order.
+Test on iOS Safari AND Android Chrome.
+
 ## Architecture
 
 - **Generic content objects**: `content_objects` (UUID, `type`, `slug`) instead of a fixed `pages` table in the core; modules bring their own tables.

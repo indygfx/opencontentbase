@@ -310,4 +310,8 @@ return [
     'chapter_name_hint' => 'Nombre mostrado del capítulo: editable aquí, junto con el slug.',
     'synopsis_slug_hint' => 'Dirección del esquema: {slug} - el nombre y la dirección del capítulo se editan en la {link}.',
     'synopsis_slug_link' => 'página del capítulo',
+    'drag_handle' => 'Arrastrar para reordenar',
+    'move_up' => 'Subir',
+    'move_down' => 'Bajar',
+    'reorder_failed' => 'No se pudo guardar el nuevo orden.',
 ];

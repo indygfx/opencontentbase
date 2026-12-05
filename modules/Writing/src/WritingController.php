@@ -339,7 +339,7 @@ final class WritingController
     private function chapters(string $projectId): array
     {
         return $this->db->all(
-            "SELECT o.slug, COALESCE(s.title, o.slug) AS title,
+            "SELECT c.id, o.slug, COALESCE(s.title, o.slug) AS title,
                     COALESCE(r.body, '') AS body
              FROM content_objects o
              JOIN chapters c ON c.id = o.id
@@ -349,7 +349,7 @@ final class WritingController
                   SELECT MAX(r2.created_at) FROM content_revisions r2 WHERE r2.object_id = o.id
               )
              WHERE o.type = 'chapter' AND c.project_id = ?
-             ORDER BY c.created_at ASC, o.slug ASC",
+             ORDER BY s.position ASC, o.slug ASC",
             [$projectId]
         );
     }
@@ -358,11 +358,12 @@ final class WritingController
     private function synopses(string $projectId): array
     {
         return $this->db->all(
-            'SELECT s.slug, s.title, s.summary_text,
-                    (SELECT c.slug FROM chapters c WHERE c.chapter_synopsis_id = s.id) AS chapter_slug
+            'SELECT s.id, s.slug, s.title, s.summary_text, s.position,
+                    (SELECT c.slug FROM chapters c WHERE c.chapter_synopsis_id = s.id) AS chapter_slug,
+                    (SELECT c.id FROM chapters c WHERE c.chapter_synopsis_id = s.id) AS chapter_id
              FROM chapter_synopses s
              WHERE s.project_id = ?
-             ORDER BY s.created_at ASC, s.title ASC',
+             ORDER BY s.position ASC, s.title ASC',
             [$projectId]
         );
     }
@@ -517,7 +518,13 @@ final class WritingController
         $urls = [$base, $base . '/graph'];
         $tables = ['chapters' => 'chapters', 'synopses' => 'chapter_synopses', 'characters' => 'characters', 'backgrounds' => 'backgrounds'];
         foreach ($tables as $urlType => $table) {
-            foreach ($this->db->all("SELECT slug FROM {$table} WHERE project_id = ? ORDER BY slug", [$id]) as $row) {
+            // prompt 36: story pages in the ONE story order (synopsis position)
+            $sql = $table === 'chapters'
+                ? "SELECT o.slug FROM content_objects o JOIN chapters c ON c.id = o.id
+                    LEFT JOIN chapter_synopses s ON s.id = c.chapter_synopsis_id
+                    WHERE o.type = 'chapter' AND c.project_id = ? ORDER BY s.position ASC, o.slug ASC"
+                : "SELECT slug FROM {$table} WHERE project_id = ? ORDER BY slug";
+            foreach ($this->db->all($sql, [$id]) as $row) {
                 $urls[] = $base . '/' . $urlType . '/' . rawurlencode((string)$row['slug']);
             }
         }

@@ -199,7 +199,7 @@ final class ChapterRename35Test extends TestCase
     public function testSwV13AndI18nParity(): void
     {
         $sw = (string)file_get_contents($this->base . '/public/sw.js');
-        $this->assertStringContainsString("const VERSION = 'v13'", $sw);
+        $this->assertMatchesRegularExpression("/const VERSION = 'v(13|1\\d)'/", $sw);
         $counts = [];
         foreach (['en', 'de', 'es', 'fr'] as $code) {
             $src = (string)file_get_contents($this->base . '/lang/' . $code . '/writing.php');

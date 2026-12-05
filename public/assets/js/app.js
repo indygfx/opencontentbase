@@ -838,3 +838,158 @@
         });
     });
 })();
+
+/* Prompt 36: ONE story order - drag & drop on the outline AND chapter lists.
+   ONE unified pointer-events implementation (mouse + touch; native HTML5 DnD
+   does not work on touch, so no dragstart is used at all). pointerdown on the
+   44px handle starts a HOLD_MS timer; only after the hold does the drag begin,
+   so quick taps keep opening the row and scrolling stays natural. While
+   dragging, the placeholder gap marks the insertion point, the viewport
+   autoscrolls near its edges, and iOS selection/callout is suppressed via
+   .reorder-dragging. On drop the full new id order is POSTed (FormData ids[])
+   to the list's data-reorder-url; optimistic DOM reorder, revert + toast on
+   failure. The up/down .move-btn buttons are the keyboard/screen-reader
+   fallback and send the same full order after a DOM swap. */
+(function () {
+    'use strict';
+    var HOLD_MS = 200;          // hold before the drag starts (quick tap = no drag)
+    var AUTOSCROLL_EDGE = 60;   // px from the viewport edge that triggers autoscroll
+    var AUTOSCROLL_STEP = 14;   // px per move event while autoscrolling
+    function toast(msg) {
+        var t = document.createElement('div');
+        t.className = 'notice app-toast';
+        t.setAttribute('role', 'status');
+        var span = document.createElement('span');
+        span.textContent = msg;
+        t.appendChild(span);
+        document.body.appendChild(t);
+        setTimeout(function () { t.remove(); }, 5000);
+    }
+    document.querySelectorAll('[data-reorder-list]').forEach(function (list) {
+        var url = list.getAttribute('data-reorder-url');
+        var failMsg = list.getAttribute('data-msg-failed') || 'Could not save the new order';
+        function rows() {
+            return Array.prototype.slice.call(list.querySelectorAll('tr[data-id]'));
+        }
+        function order() {
+            return rows().map(function (r) { return r.getAttribute('data-id'); });
+        }
+        function revert(origOrder) {
+            origOrder.forEach(function (id) {
+                var row = list.querySelector('tr[data-id="' + id + '"]');
+                if (row !== null) { list.appendChild(row); }
+            });
+        }
+        function sendOrder(origOrder) {
+            var fd = new FormData();
+            var csrfInput = document.querySelector('form input[name="_csrf"]');
+            if (csrfInput !== null) { fd.append('_csrf', csrfInput.value); }
+            order().forEach(function (id) { fd.append('ids[]', id); });
+            return fetch(url, {
+                method: 'POST',
+                body: fd,
+                headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
+            }).then(function (r) {
+                return r.json().catch(function () { return { ok: false, errors: [] }; })
+                    .then(function (d) { return { status: r.status, data: d }; });
+            }).then(function (res) {
+                if (res.data && res.data.code === 'csrf_expired') { return; } // global 403 wrapper
+                if (!(res.status === 200 && res.data.ok)) {
+                    revert(origOrder);
+                    toast((res.data.errors || []).join(' ') || failMsg);
+                }
+            }).catch(function () {
+                revert(origOrder);
+                toast(failMsg);
+            });
+        }
+        // ---- drag lifecycle (pointer events only) ----
+        list.addEventListener('pointerdown', function (ev) {
+            var handle = ev.target.closest ? ev.target.closest('.drag-handle') : null;
+            if (handle === null) { return; }
+            var row = handle.closest('tr[data-id]');
+            if (row === null) { return; }
+            ev.preventDefault();
+            var state = { row: row, started: false, holdTimer: null, placeholder: null };
+            var placeholder = document.createElement('tr');
+            placeholder.className = 'reorder-placeholder';
+            placeholder.innerHTML = '<td colspan="99"></td>';
+            state.placeholder = placeholder;
+            state.holdTimer = setTimeout(function () {
+                state.started = true;
+                row.classList.add('is-dragging');
+                document.body.classList.add('reorder-dragging');
+                row.parentNode.insertBefore(placeholder, row);
+            }, HOLD_MS);
+            function cleanup() {
+                clearTimeout(state.holdTimer);
+                if (state.started) {
+                    var orig = order().filter(function (id) { return id !== row.getAttribute('data-id'); });
+                    // place the dragged row where the placeholder sits, then send
+                    if (placeholder.parentNode !== null) {
+                        placeholder.parentNode.insertBefore(row, placeholder);
+                        placeholder.parentNode.removeChild(placeholder);
+                    }
+                    row.classList.remove('is-dragging');
+                    document.body.classList.remove('reorder-dragging');
+                    sendOrder(orig);
+                }
+            }
+            function move(ev2) {
+                if (!state.started) { return; }
+                ev2.preventDefault();
+                // autoscroll near the viewport edges
+                if (ev2.clientY < AUTOSCROLL_EDGE) {
+                    window.scrollBy(0, -AUTOSCROLL_STEP);
+                } else if (ev2.clientY > window.innerHeight - AUTOSCROLL_EDGE) {
+                    window.scrollBy(0, AUTOSCROLL_STEP);
+                }
+                // move the placeholder to the insertion point (row midpoints)
+                var target = null;
+                rows().forEach(function (r) {
+                    if (r === row || r === placeholder) { return; }
+                    var rect = r.getBoundingClientRect();
+                    if (ev2.clientY < rect.top + rect.height / 2) { target = r; return; }
+                });
+                if (target !== null) {
+                    list.insertBefore(placeholder, target);
+                } else {
+                    list.appendChild(placeholder);
+                }
+            }
+            handle.addEventListener('pointermove', move);
+            handle.addEventListener('pointerup', function () {
+                handle.removeEventListener('pointermove', move);
+                cleanup();
+            });
+            handle.addEventListener('pointercancel', function () {
+                handle.removeEventListener('pointermove', move);
+                if (state.started) {
+                    if (placeholder.parentNode !== null) { placeholder.parentNode.removeChild(placeholder); }
+                    row.classList.remove('is-dragging');
+                    document.body.classList.remove('reorder-dragging');
+                }
+                clearTimeout(state.holdTimer);
+            });
+        });
+        // ---- accessibility fallback: up/down buttons swap with the neighbor ----
+        list.addEventListener('click', function (ev) {
+            var btn = ev.target.closest ? ev.target.closest('.move-btn') : null;
+            if (btn === null) { return; }
+            ev.preventDefault();
+            var row = btn.closest('tr[data-id]');
+            if (row === null) { return; }
+            var orig = order();
+            var next = btn.getAttribute('data-dir') === 'up'
+                ? row.previousElementSibling
+                : row.nextElementSibling;
+            if (next === null || !next.hasAttribute('data-id')) { return; }
+            if (btn.getAttribute('data-dir') === 'up') {
+                row.parentNode.insertBefore(row, next);
+            } else {
+                row.parentNode.insertBefore(next, row);
+            }
+            sendOrder(orig);
+        });
+    });
+})();

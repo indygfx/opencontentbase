@@ -307,7 +307,7 @@ final class StoryExporter implements StoryExportProvider
                   SELECT MAX(r2.created_at) FROM content_revisions r2 WHERE r2.object_id = c.id
               )
              WHERE c.project_id = ?
-             ORDER BY c.created_at ASC, c.slug ASC",
+             ORDER BY s.position ASC, c.slug ASC",
             [$projectId]
         );
     }

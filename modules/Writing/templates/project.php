@@ -95,10 +95,15 @@ function progressBar(string $section, array $entry, string $label): string
     <?= progressBar('outlines', $progress['outlines'], $progress['outlines']['actual'] . ' / ' . $progress['outlines']['target'] . ' ' . t('writing', 'chapters')) ?>
     <p class="muted"><?= e(t('writing', 'chapter_outlines_hint')) ?></p>
     <?php if ($synopses !== []): ?>
-        <div class="table-scroll"><table>
-            <tr><th>#</th><th><?= e(t('writing', 'outline')) ?></th><th><?= e(t('writing', 'summary')) ?></th><th><?= e(t('writing', 'prose')) ?></th><th></th></tr>
+        <div class="table-scroll"><table data-reorder-list data-reorder-url="/writing/<?= e($project['id']) ?>/synopses/reorder" data-msg-failed="<?= e(t('writing', 'reorder_failed')) ?>">
+            <tr><th></th><th>#</th><th><?= e(t('writing', 'outline')) ?></th><th><?= e(t('writing', 'summary')) ?></th><th><?= e(t('writing', 'prose')) ?></th><th></th></tr>
             <?php foreach ($synopses as $i => $s): ?>
-                <tr>
+                <tr data-id="<?= e($s['id']) ?>">
+                    <td class="reorder-controls"><?php if ($isOwner): ?>
+                        <button type="button" class="drag-handle" aria-label="<?= e(t('writing', 'drag_handle')) ?>">&#x2807;</button>
+                        <button type="button" class="move-btn" data-dir="up" aria-label="<?= e(t('writing', 'move_up')) ?>">&uarr;</button>
+                        <button type="button" class="move-btn" data-dir="down" aria-label="<?= e(t('writing', 'move_down')) ?>">&darr;</button>
+                    <?php endif; ?></td>
                     <td><?= $i + 1 ?></td>
                     <td><a href="/writing/<?= e($project['id']) ?>/synopses/<?= e($s['slug']) ?>"><?= e($s['title']) ?></a></td>
                     <td class="muted"><?= e(mb_strimwidth((string)$s['summary_text'], 0, 80, '…')) ?></td>
@@ -177,10 +182,15 @@ function progressBar(string $section, array $entry, string $label): string
     <?= progressBar('chapters', $progress['chapters'], number_format($progress['chapters']['actual']) . ' / ' . number_format($progress['chapters']['target']) . ' ' . t('writing', 'words')) ?>
     <p class="muted"><?= e(t('writing', 'written_chapters_hint')) ?></p>
     <?php if ($chapters !== []): ?>
-        <div class="table-scroll"><table>
-            <tr><th>#</th><th><?= e(t('writing', 'chapter')) ?></th><th></th></tr>
+        <div class="table-scroll"><table data-reorder-list data-reorder-url="/writing/<?= e($project['id']) ?>/chapters/reorder" data-msg-failed="<?= e(t('writing', 'reorder_failed')) ?>">
+            <tr><th></th><th>#</th><th><?= e(t('writing', 'chapter')) ?></th><th></th></tr>
             <?php foreach ($chapters as $i => $ch): ?>
-                <tr>
+                <tr data-id="<?= e($ch['id']) ?>">
+                    <td class="reorder-controls"><?php if ($isOwner): ?>
+                        <button type="button" class="drag-handle" aria-label="<?= e(t('writing', 'drag_handle')) ?>">&#x2807;</button>
+                        <button type="button" class="move-btn" data-dir="up" aria-label="<?= e(t('writing', 'move_up')) ?>">&uarr;</button>
+                        <button type="button" class="move-btn" data-dir="down" aria-label="<?= e(t('writing', 'move_down')) ?>">&darr;</button>
+                    <?php endif; ?></td>
                     <td><?= $i + 1 ?></td>
                     <td><a href="/writing/<?= e($project['id']) ?>/chapters/<?= e($ch['slug']) ?>"><?= e($ch['title']) ?></a></td>
                     <td><a href="/writing/<?= e($project['id']) ?>/chapters/<?= e($ch['slug']) ?>/edit"><?= e(t('writing', 'open')) ?></a></td>

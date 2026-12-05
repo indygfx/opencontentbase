@@ -71,6 +71,7 @@ final class WritingModule implements ModuleInterface
             ['method' => 'POST', 'pattern' => '/writing/{id}/chapters', 'handler' => fn ($params, $user) => $ch->store($user, $params['id']), 'roles' => ['user']],
             ['method' => 'GET', 'pattern' => '/writing/{id}/chapters/{slug}', 'handler' => fn ($params, $user) => $ch->show($user, $params['id'], $params['slug']), 'roles' => ['user']],
             ['method' => 'GET', 'pattern' => '/writing/{id}/chapters/{slug}/edit', 'handler' => fn ($params, $user) => $ch->edit($user, $params['id'], $params['slug']), 'roles' => ['user']],
+            ['method' => 'POST', 'pattern' => '/writing/{id}/chapters/reorder', 'handler' => fn ($params, $user) => $ch->reorder($user, $params['id']), 'roles' => ['user']],
             ['method' => 'POST', 'pattern' => '/writing/{id}/chapters/{slug}', 'handler' => fn ($params, $user) => $ch->update($user, $params['id'], $params['slug']), 'roles' => ['user']],
             ['method' => 'POST', 'pattern' => '/writing/{id}/chapters/{slug}/delete', 'handler' => fn ($params, $user) => $ch->destroy($user, $params['id'], $params['slug']), 'roles' => ['user']],
             ['method' => 'POST', 'pattern' => '/writing/{id}/chapters/{slug}/image', 'handler' => fn ($params, $user) => $ch->uploadImage($user, $params['id'], $params['slug']), 'roles' => ['user']],
@@ -80,7 +81,8 @@ final class WritingModule implements ModuleInterface
             ['method' => 'POST', 'pattern' => '/writing/{id}/synopses', 'handler' => fn ($params, $user) => $sy->store($user, $params['id']), 'roles' => ['user']],
             ['method' => 'GET', 'pattern' => '/writing/{id}/synopses/{slug}', 'handler' => fn ($params, $user) => $sy->show($user, $params['id'], $params['slug']), 'roles' => ['user']],
             ['method' => 'GET', 'pattern' => '/writing/{id}/synopses/{slug}/edit', 'handler' => fn ($params, $user) => $sy->edit($user, $params['id'], $params['slug']), 'roles' => ['user']],
-            ['method' => 'POST', 'pattern' => '/writing/{id}/synopses/{slug}', 'handler' => fn ($params, $user) => $sy->update($user, $params['id'], $params['slug']), 'roles' => ['user']],
+                        ['method' => 'POST', 'pattern' => '/writing/{id}/synopses/reorder', 'handler' => fn ($params, $user) => $syn->reorder($user, $params['id']), 'roles' => ['user']],
+['method' => 'POST', 'pattern' => '/writing/{id}/synopses/{slug}', 'handler' => fn ($params, $user) => $sy->update($user, $params['id'], $params['slug']), 'roles' => ['user']],
             ['method' => 'POST', 'pattern' => '/writing/{id}/synopses/{slug}/delete', 'handler' => fn ($params, $user) => $sy->destroy($user, $params['id'], $params['slug']), 'roles' => ['user']],
             ['method' => 'GET', 'pattern' => '/writing/{id}/characters/new', 'handler' => fn ($params, $user) => $ca->create($user, $params['id']), 'roles' => ['user']],
             ['method' => 'POST', 'pattern' => '/writing/{id}/characters', 'handler' => fn ($params, $user) => $ca->store($user, $params['id']), 'roles' => ['user']],
@@ -370,6 +372,20 @@ final class WritingModule implements ModuleInterface
             // v16: optional chapter illustration image (file name under data/chapters/; NULL = no image)
             function (Database $db): void {
                 $db->run('ALTER TABLE chapters ADD COLUMN image_path TEXT');
+            },
+            // v17: ONE story order - integer position on the outline entries
+            // (chapter_synopses) ONLY; chapters derive their order via the assigned
+            // synopsis. Initialized from the previous default order (created_at, title).
+            function (Database $db): void {
+                $db->run('ALTER TABLE chapter_synopses ADD COLUMN position INTEGER NOT NULL DEFAULT 0');
+                $db->run(
+                    'UPDATE chapter_synopses SET position = (
+                        SELECT COUNT(*) FROM chapter_synopses s2
+                         WHERE s2.project_id = chapter_synopses.project_id
+                           AND (s2.created_at < chapter_synopses.created_at
+                                OR (s2.created_at = chapter_synopses.created_at AND s2.title <= chapter_synopses.title))
+                    )'
+                );
             },
         ];
     }

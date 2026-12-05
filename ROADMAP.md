@@ -191,6 +191,13 @@ moves form action + history (Scout-1 stale-slug 404 fixed); outline form shows
 its own slug as muted plain text with a hint link instead of a readonly input.
 SW VERSION v13.
 
+**Done:** prompt 36 - ONE story order: chapter_synopses.position as the single
+authority (migration v17, initialized from the old order; chapters have no
+position column), reorder endpoints for outline AND chapters (chapter reorder
+re-sorts the outline in parallel, unassigned-anchor rule), one unified
+pointer-events drag&drop (hold 200ms, autoscroll, iOS suppression) with
+up/down button fallback, export + offline manifest in story order. SW v14.
+
 **Done:** prompt 24 - story header shows the sharing avatar stack next to the
 title (same partial/mechanics as the overview; links to setup for the owner,
 no stack without members) and users can upload their own avatar on `/profile`
