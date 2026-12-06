@@ -198,6 +198,13 @@ re-sorts the outline in parallel, unassigned-anchor rule), one unified
 pointer-events drag&drop (hold 200ms, autoscroll, iOS suppression) with
 up/down button fallback, export + offline manifest in story order. SW v14.
 
+**Done:** prompt 37 - DnD removed cleanly (handles, pointer-drag, autoscroll,
+iOS-suppression CSS, drag_handle key); sorting is now the arrow cluster:
+hold-to-repeat up/down (350 ms -> 100 ms after 1 s, native keyboard autorepeat),
+top/bottom jump buttons, local DOM reorder + throttled sync (<=1 req/500 ms +
+final on release), revert-to-last-confirmed on failure, cluster hidden
+offline. Order model + endpoints unchanged. SW v15.
+
 **Done:** prompt 24 - story header shows the sharing avatar stack next to the
 title (same partial/mechanics as the overview; links to setup for the owner,
 no stack without members) and users can upload their own avatar on `/profile`

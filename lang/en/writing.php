@@ -310,8 +310,9 @@ return [
     'chapter_name_hint' => 'The chapter\'s displayed name - editable here, together with the slug.',
     'synopsis_slug_hint' => 'Outline address: {slug} - the chapter\'s name and address are edited on the {link}.',
     'synopsis_slug_link' => 'chapter page',
-    'drag_handle' => 'Drag to reorder',
     'move_up' => 'Move up',
     'move_down' => 'Move down',
     'reorder_failed' => 'Could not save the new order.',
+    'move_to_top' => 'Move to top',
+    'move_to_bottom' => 'Move to bottom',
 ];

@@ -202,7 +202,7 @@ final class Reorder36Test extends TestCase
      * @runInSeparateProcess
      * @preserveGlobalState disabled
      */
-    public function testProjectPageRendersReorderHandlesInBothLists(): void
+    public function testProjectPageRendersSortButtonClusterInBothLists(): void
     {
         $view = new View($this->base);
         $writing = new WritingController($this->db, $view, new Csrf($this->db, $this->auth), new ProjectAccess($this->db), new ContentRenderer($this->db, new ModuleRegistry()));
@@ -212,51 +212,71 @@ final class Reorder36Test extends TestCase
         $this->assertStringContainsString('/chapters/reorder', $body);
         $this->assertStringContainsString('data-id="s1"', $body);
         $this->assertStringContainsString('data-id="c1"', $body);
-        $this->assertStringContainsString('drag-handle', $body);
-        $this->assertStringContainsString('move-btn', $body);
-        $this->assertStringContainsString('data-dir="up"', $body);
-        $this->assertStringContainsString('data-dir="down"', $body);
+        // prompt 37: arrows are THE interface - 4 buttons per row, NO drag handle
+        $this->assertStringNotContainsString('drag-handle', $body);
+        foreach (['data-move="up"', 'data-move="down"', 'data-move="top"', 'data-move="bottom"'] as $needle) {
+            $this->assertSame(2, substr_count($body, $needle), $needle . ' in BOTH lists');
+        }
     }
 
-    public function testAppJsUnifiedPointerDnDAndFallback(): void
+    public function testAppJsDnDRemovedAndHoldToRepeatImplemented(): void
     {
         $js = (string)file_get_contents($this->base . '/public/assets/js/app.js');
-        $this->assertStringContainsString('pointerdown', $js);
-        $this->assertStringNotContainsString("addEventListener('dragstart'", $js, 'no native HTML5 DnD handler - one pointer path');
-        $this->assertStringContainsString('var HOLD_MS = 200;', $js);
-        $this->assertStringContainsString('var AUTOSCROLL_EDGE = 60;', $js);
-        $this->assertStringContainsString('window.scrollBy(0, -AUTOSCROLL_STEP)', $js, 'autoscroll up');
-        $this->assertStringContainsString('window.scrollBy(0, AUTOSCROLL_STEP)', $js, 'autoscroll down');
-        $this->assertStringContainsString('reorder-placeholder', $js);
-        $this->assertStringContainsString("fd.append('ids[]', id)", $js, 'full order as ids[] FormData');
-        $this->assertStringContainsString('revert(origOrder)', $js, 'optimistic UI reverts on failure');
-        $this->assertStringContainsString(".move-btn", $js, 'up/down fallback buttons');
-        $this->assertStringContainsString("data-dir", $js);
-        $this->assertStringContainsString("sendOrder(orig)", $js);
+        // DnD fully removed (rolled back cleanly, no dead code)
+        $this->assertStringNotContainsString('dragstart', $js);
+        $this->assertStringNotContainsString('drag-handle', $js);
+        $this->assertStringNotContainsString('reorder-placeholder', $js);
+        $this->assertStringNotContainsString('AUTOSCROLL_EDGE', $js);
+        // hold-to-repeat with acceleration
+        $this->assertStringContainsString('var REPEAT_SLOW_MS = 350;', $js);
+        $this->assertStringContainsString('var REPEAT_FAST_MS = 100;', $js);
+        $this->assertStringContainsString('var ACCEL_AFTER_MS = 1000;', $js);
+        $this->assertStringContainsString('heldMs >= ACCEL_AFTER_MS ? REPEAT_FAST_MS : REPEAT_SLOW_MS', $js);
+        // stop conditions + final sync on release
+        $this->assertStringContainsString('pointerup', $js);
+        $this->assertStringContainsString('pointercancel', $js);
+        $this->assertStringContainsString('sync(true); } // one final sync on release', $js);
+        // endpoint economy: throttled sync
+        $this->assertStringContainsString('var SYNC_THROTTLE_MS = 500;', $js);
+        $this->assertStringContainsString('Date.now() - lastSync < SYNC_THROTTLE_MS', $js);
+        $this->assertStringContainsString('confirmed = order();', $js, 'last server-confirmed order kept');
+        $this->assertStringContainsString('revert();', $js, 'revert to last confirmed on failure');
+        // request shape: full order as ids[] FormData, same endpoints
+        $this->assertStringContainsString("fd.append('ids[]', id)", $js);
+        $this->assertStringContainsString("data-reorder-url", $js);
+        // top/bottom: one tap = one immediate request
+        $this->assertStringContainsString("data-move="top"", (string)file_get_contents($this->base . '/modules/Writing/templates/project.php'));
+        // keyboard autorepeat path
+        $this->assertStringContainsString('keydown', $js);
+        $this->assertStringContainsString('autorepeat fires repeated keydowns', $js);
     }
 
-    public function testCssDnDAndOfflineHideAndWhitelist(): void
+    public function testCssClusterLayoutOfflineHideWhitelistAndNoDragCss(): void
     {
         $css = (string)file_get_contents($this->base . '/public/assets/css/master.css');
-        $this->assertStringContainsString('body.is-offline .reorder-controls { display: none; }', $css, 'handles hidden offline (write action)');
-        $this->assertStringContainsString('-webkit-touch-callout: none;', $css, 'iOS callout suppressed');
-        $this->assertStringContainsString('touch-action: none;', $css);
+        $this->assertStringContainsString('body.is-offline .reorder-controls { display: none; }', $css, 'cluster hidden offline (write action)');
         $this->assertStringContainsString('min-width: 44px;', $css, '44px touch targets');
+        $this->assertStringContainsString('@media (max-width: 480px)', $css, 'narrow-screen: cluster wraps in its cell');
+        $this->assertStringNotContainsString('drag-handle', $css);
+        $this->assertStringNotContainsString('reorder-placeholder', $css);
+        $this->assertStringNotContainsString('reorder-dragging', $css);
+        $this->assertStringNotContainsString('-webkit-touch-callout', $css, 'iOS suppression CSS removed with DnD');
         $rootEnd = strpos($css, '}', (int)strpos($css, ':root'));
         $outside = substr($css, 0, (int)strpos($css, ':root')) . substr($css, (int)$rootEnd + 1);
         $this->assertSame(0, (int)preg_match('/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/', $outside), 'whitelist green');
     }
 
-    public function testSwV14AndI18nParity(): void
+    public function testSwV15AndI18nParity(): void
     {
         $sw = (string)file_get_contents($this->base . '/public/sw.js');
-        $this->assertStringContainsString("const VERSION = 'v14'", $sw);
+        $this->assertStringContainsString("const VERSION = 'v15'", $sw);
         $counts = [];
         foreach (['en', 'de', 'es', 'fr'] as $code) {
             $src = (string)file_get_contents($this->base . '/lang/' . $code . '/writing.php');
-            foreach (['drag_handle', 'move_up', 'move_down', 'reorder_failed'] as $key) {
+            foreach (['move_up', 'move_down', 'move_to_top', 'move_to_bottom', 'reorder_failed'] as $key) {
                 $this->assertStringContainsString("'" . $key . "'", $src, $code . ' missing ' . $key);
             }
+            $this->assertStringNotContainsString("'drag_handle'", $src, $code . ': DnD key removed cleanly');
             $counts[] = preg_match_all("/^\s*'[^']+'\s*=>/m", $src);
         }
         $this->assertSame([$counts[0], $counts[0], $counts[0], $counts[0]], $counts, 'writing parity');

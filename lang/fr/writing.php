@@ -310,8 +310,9 @@ return [
     'chapter_name_hint' => 'Nom affiché du chapitre - modifiable ici, avec le slug.',
     'synopsis_slug_hint' => 'Adresse du plan : {slug} - le nom et l\'adresse du chapitre se modifient sur la {link}.',
     'synopsis_slug_link' => 'page du chapitre',
-    'drag_handle' => 'Glisser pour réorganiser',
     'move_up' => 'Monter',
     'move_down' => 'Descendre',
     'reorder_failed' => 'Impossible d’enregistrer le nouvel ordre.',
+    'move_to_top' => 'Tout en haut',
+    'move_to_bottom' => 'Tout en bas',
 ];

@@ -248,41 +248,35 @@ lands there) -> form save -> everything persisted -> the outline list shows the
 new name -> the outline edit view shows the grey "Outline address" line with
 the hint instead of an input.
 
-## ONE story order - drag & drop sorting (prompt 36)
+## ONE story order - sorting via arrow buttons (prompt 37)
 
-- **Single authority:** `chapter_synopses.position` (integer, migration v17,
-  initialized from the previous default order). Chapters have NO position of
-  their own - every chapter list derives its order via the assigned synopsis,
-  so outline order and chapter order can never diverge. The outline list shows
-  ALL entries (assigned + unassigned) by position.
-- **Endpoints:** `POST /writing/{id}/synopses/reorder` (full ordered synopsis
-  id list -> positions normalized 1..n) and `POST /writing/{id}/chapters/reorder`
-  (full ordered chapter id list -> the assigned synopses are renumbered in that
-  order = the outline re-sorts IN PARALLEL). Both: members only, foreign ids
-  404, JSON `{ok:true}`, no reloads.
-- **Unassigned-anchor rule:** when the chapter list is re-sorted, an unassigned
-  synopsis keeps following the predecessor it had before (e.g. order A, X, B
-  with X unassigned; chapters A,B re-sorted to B,A -> result B, A, X). Entries
-  with no predecessor stay at the front.
-- **Drag & drop:** one unified pointer-events implementation (mouse + touch;
-  no HTML5 dragstart). Each row has a ⠿ handle (44px) - not whole-row dragging.
-  Hold 200 ms before the drag starts (quick taps still open the row, scrolling
-  stays natural); while dragging: placeholder gap at the insertion point,
-  autoscroll within 60 px of the viewport edge (14 px/move), iOS selection and
-  callout suppressed (`user-select`/`-webkit-touch-callout`/`touch-action`).
-  Optimistic DOM reorder; revert + toast on failure. Handles are hidden in
-  offline mode (write action).
-- **Fallback:** every row also has ↑/↓ buttons (44px, aria-labels) that swap
-  with the neighbor and send the same full order - keyboard/screen-reader and
-  reliability fallback.
-- **Consequences:** export ZIP lists chapters in story order; the offline
-  manifest lists story pages in story order.
+- **Single authority (unchanged from prompt 36):** `chapter_synopses.position`;
+  chapters derive their order via the assigned synopsis. Endpoints
+  `POST /writing/{id}/synopses/reorder` and `.../chapters/reorder` (full ordered
+  id list, chapter reorder re-sorts the outline in parallel, unassigned-anchor
+  rule, foreign ids 404, JSON `{ok:true}`).
+- **The arrows are THE sorting interface** (drag & drop was removed after real-
+  device testing - the lesson is noted here deliberately): each row has a
+  compact cluster of four 44px buttons - up / down / to-top / to-bottom - with
+  i18n aria-labels. On narrow screens the cluster wraps inside its cell
+  (<= 480px) and the table scrolls horizontally.
+- **Hold-to-repeat with acceleration:** press-and-hold up/down moves the row
+  repeatedly - first repeat after 350 ms, then every 350 ms; after 1000 ms of
+  holding the interval drops to 100 ms. Stops on release / pointerleave /
+  pointercancel. Keyboard users get native keydown autorepeat on the focused
+  button for free. Top/bottom: one tap = one immediate request.
+- **Endpoint economy:** while holding, the DOM reorders locally (instant
+  feedback); the full new order syncs at most once per 500 ms plus one final
+  sync on release - never one request per row. The last server-confirmed order
+  is kept; on failure the DOM reverts to it + error toast.
+- **Offline:** the cluster is hidden under `body.is-offline` (write action).
+- Export ZIP and offline manifest follow the story order.
 
-**Manual phone checklist:** hold a handle -> row lifts -> drag across several
-rows with autoscroll at the screen edge -> drop -> outline AND chapter list
-show the new order -> reload -> persisted -> drag in the other list -> both
-stay consistent -> ↑/↓ buttons work -> export ZIP follows the story order.
-Test on iOS Safari AND Android Chrome.
+**Manual phone checklist:** tap up once -> neighbor swap; HOLD up across
+several rows with acceleration -> release -> order synced (network tab shows
+~one request per 0.5 s while holding, not one per row); to-bottom -> row jumps
+to the end -> reload -> persisted; same in the other list -> outline re-sorts
+in parallel; buttons hidden in airplane mode; export ZIP follows story order.
 
 ## Architecture
 

@@ -302,9 +302,11 @@ img.avatar, .avatar-img { object-fit: cover; }
     border-radius: 6px;
     margin-block: 1rem;
 }
-/* Prompt 36: reorder controls (drag handle + up/down fallback), one story order */
+/* Prompt 37: sorting is the arrow cluster (up/down hold-to-repeat + top/bottom),
+   one story order. 4 x 44px buttons; on narrow screens the cluster wraps inside
+   its cell (flex-wrap) and the table scrolls horizontally via .table-scroll. */
 .reorder-controls { white-space: nowrap; }
-.drag-handle, .move-btn {
+.reorder-controls .reorder-btn {
     min-width: 44px;
     min-height: 44px;
     padding: 0 0.25rem;
@@ -313,20 +315,14 @@ img.avatar, .avatar-img { object-fit: cover; }
     border-radius: 4px;
     background: transparent;
     color: var(--ink);
-    cursor: grab;
+    cursor: pointer;
     font-size: 1rem;
     line-height: 1;
 }
-.move-btn { cursor: pointer; }
-.drag-handle:hover, .move-btn:hover { background: var(--code-bg); }
-tr.is-dragging { opacity: 0.6; box-shadow: var(--shadow); }
-.reorder-placeholder > td { border-top: 2px solid var(--ink); padding: 0; height: 4px; }
-body.reorder-dragging {
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
+.reorder-controls .reorder-btn:hover { background: var(--code-bg); }
+@media (max-width: 480px) {
+    .reorder-controls { display: flex; flex-wrap: wrap; max-width: 96px; }
 }
-tr.is-dragging, .drag-handle { touch-action: none; }
 /* write action: hidden in offline mode like all other edit affordances */
 body.is-offline .reorder-controls { display: none; }
 
