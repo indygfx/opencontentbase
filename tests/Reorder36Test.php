@@ -245,7 +245,7 @@ final class Reorder36Test extends TestCase
         $this->assertStringContainsString("fd.append('ids[]', id)", $js);
         $this->assertStringContainsString("data-reorder-url", $js);
         // top/bottom: one tap = one immediate request
-        $this->assertStringContainsString("data-move="top"", (string)file_get_contents($this->base . '/modules/Writing/templates/project.php'));
+        $this->assertStringContainsString('data-move="top"', (string)file_get_contents($this->base . '/modules/Writing/templates/project.php'));
         // keyboard autorepeat path
         $this->assertStringContainsString('keydown', $js);
         $this->assertStringContainsString('autorepeat fires repeated keydowns', $js);
