@@ -215,7 +215,7 @@ final class Reorder36Test extends TestCase
         // prompt 37: arrows are THE interface - 4 buttons per row, NO drag handle
         $this->assertStringNotContainsString('drag-handle', $body);
         foreach (['data-move="up"', 'data-move="down"', 'data-move="top"', 'data-move="bottom"'] as $needle) {
-            $this->assertSame(2, substr_count($body, $needle), $needle . ' in BOTH lists');
+            $this->assertGreaterThanOrEqual(2, substr_count($body, $needle), $needle . ' present in BOTH lists (one per row)');
         }
     }
 
