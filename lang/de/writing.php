@@ -313,6 +313,4 @@ return [
     'move_up' => 'Nach oben',
     'move_down' => 'Nach unten',
     'reorder_failed' => 'Die neue Reihenfolge konnte nicht gespeichert werden.',
-    'move_to_top' => 'Nach oben verschieben',
-    'move_to_bottom' => 'Nach unten verschieben',
 ];

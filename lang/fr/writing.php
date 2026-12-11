@@ -313,6 +313,4 @@ return [
     'move_up' => 'Monter',
     'move_down' => 'Descendre',
     'reorder_failed' => 'Impossible d’enregistrer le nouvel ordre.',
-    'move_to_top' => 'Tout en haut',
-    'move_to_bottom' => 'Tout en bas',
 ];

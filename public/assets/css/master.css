@@ -302,9 +302,9 @@ img.avatar, .avatar-img { object-fit: cover; }
     border-radius: 6px;
     margin-block: 1rem;
 }
-/* Prompt 37: sorting is the arrow cluster (up/down hold-to-repeat + top/bottom),
-   one story order. 4 x 44px buttons; on narrow screens the cluster wraps inside
-   its cell (flex-wrap) and the table scrolls horizontally via .table-scroll. */
+/* Prompt 38: sorting is the compact 2-button cluster (single-step up/down,
+   hold-to-repeat), one story order. 2 x 44px fits even narrow rows; the table
+   scrolls horizontally via .table-scroll when needed. */
 .reorder-controls { white-space: nowrap; }
 .reorder-controls .reorder-btn {
     min-width: 44px;
@@ -320,9 +320,6 @@ img.avatar, .avatar-img { object-fit: cover; }
     line-height: 1;
 }
 .reorder-controls .reorder-btn:hover { background: var(--code-bg); }
-@media (max-width: 480px) {
-    .reorder-controls { display: flex; flex-wrap: wrap; max-width: 96px; }
-}
 /* write action: hidden in offline mode like all other edit affordances */
 body.is-offline .reorder-controls { display: none; }
 

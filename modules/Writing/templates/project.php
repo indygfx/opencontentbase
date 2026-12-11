@@ -99,12 +99,10 @@ function progressBar(string $section, array $entry, string $label): string
             <tr><th></th><th>#</th><th><?= e(t('writing', 'outline')) ?></th><th><?= e(t('writing', 'summary')) ?></th><th><?= e(t('writing', 'prose')) ?></th><th></th></tr>
             <?php foreach ($synopses as $i => $s): ?>
                 <tr data-id="<?= e($s['id']) ?>">
-                    <td class="reorder-controls"><?php if ($isOwner): /* prompt 37: arrows are THE sorting
-                           interface (hold-to-repeat + top/bottom); DnD removed after device testing */ ?>
+                    <td class="reorder-controls"><?php if ($isOwner): /* prompt 38: single-step up/down arrows are THE sorting interface
+                           (tap = swap, hold = accelerated repeat); DnD and top/bottom removed */ ?>
                         <button type="button" class="reorder-btn" data-move="up" aria-label="<?= e(t('writing', 'move_up')) ?>">&uarr;</button>
                         <button type="button" class="reorder-btn" data-move="down" aria-label="<?= e(t('writing', 'move_down')) ?>">&darr;</button>
-                        <button type="button" class="reorder-btn" data-move="top" aria-label="<?= e(t('writing', 'move_to_top')) ?>">&#x2912;</button>
-                        <button type="button" class="reorder-btn" data-move="bottom" aria-label="<?= e(t('writing', 'move_to_bottom')) ?>">&#x2913;</button>
                     <?php endif; ?></td>
                     <td><?= $i + 1 ?></td>
                     <td><a href="/writing/<?= e($project['id']) ?>/synopses/<?= e($s['slug']) ?>"><?= e($s['title']) ?></a></td>
@@ -188,12 +186,10 @@ function progressBar(string $section, array $entry, string $label): string
             <tr><th></th><th>#</th><th><?= e(t('writing', 'chapter')) ?></th><th></th></tr>
             <?php foreach ($chapters as $i => $ch): ?>
                 <tr data-id="<?= e($ch['id']) ?>">
-                    <td class="reorder-controls"><?php if ($isOwner): /* prompt 37: arrows are THE sorting
-                           interface (hold-to-repeat + top/bottom); DnD removed after device testing */ ?>
+                    <td class="reorder-controls"><?php if ($isOwner): /* prompt 38: single-step up/down arrows are THE sorting interface
+                           (tap = swap, hold = accelerated repeat); DnD and top/bottom removed */ ?>
                         <button type="button" class="reorder-btn" data-move="up" aria-label="<?= e(t('writing', 'move_up')) ?>">&uarr;</button>
                         <button type="button" class="reorder-btn" data-move="down" aria-label="<?= e(t('writing', 'move_down')) ?>">&darr;</button>
-                        <button type="button" class="reorder-btn" data-move="top" aria-label="<?= e(t('writing', 'move_to_top')) ?>">&#x2912;</button>
-                        <button type="button" class="reorder-btn" data-move="bottom" aria-label="<?= e(t('writing', 'move_to_bottom')) ?>">&#x2913;</button>
                     <?php endif; ?></td>
                     <td><?= $i + 1 ?></td>
                     <td><a href="/writing/<?= e($project['id']) ?>/chapters/<?= e($ch['slug']) ?>"><?= e($ch['title']) ?></a></td>

@@ -15,7 +15,7 @@
    VERSION keys are deleted. The app shows an "update available" toast
    (app.js listens for updatefound/controllerchange). */
 
-const VERSION = 'v15'; // prompt 37 (DnD removed; hold-to-repeat arrows + top/bottom sorting)
+const VERSION = 'v16'; // prompt 38 (remove move-to-top/bottom; single-step arrows only)
 const STATIC_CACHE = 'ocb-static-' + VERSION;
 const PAGE_CACHE = 'ocb-pages-' + VERSION;
 const OFFLINE_URL = '/offline.html';

@@ -850,7 +850,7 @@
    locally while holding; the full new order is synced at most once per
    SYNC_THROTTLE_MS (500 ms) plus one final sync on release. The last
    server-confirmed order is kept; on failure the DOM reverts to it + toast.
-   Top/bottom buttons: one tap = one immediate request with the full order. */
+   Single-step up/down arrows only (top/bottom removed in prompt 38). */
 (function () {
     'use strict';
     var REPEAT_SLOW_MS = 350;   // interval at the start of a hold
@@ -936,18 +936,7 @@
                 row.parentNode.insertBefore(next, row);
                 return true;
             }
-            if (move === 'top') {
-                var first = list.querySelector('tr[data-id]');
-                if (first === row) { return false; }
-                list.insertBefore(row, first);
-                return true;
-            }
-            if (move === 'bottom') {
-                if (rows()[rows().length - 1] === row) { return false; }
-                list.appendChild(row);
-                return true;
-            }
-            return false;
+            return false; // prompt 38: only single-step up/down remain
         }
         function doMove(btn, move, final) {
             var row = btn.closest('tr[data-id]');
@@ -961,7 +950,7 @@
             var btn = ev.target.closest ? ev.target.closest('.reorder-btn') : null;
             if (btn === null) { return; }
             var move = btn.getAttribute('data-move');
-            if (move !== 'up' && move !== 'down') { return; } // top/bottom: tap only
+            if (move !== 'up' && move !== 'down') { return; } // prompt 38: only up/down exist
             ev.preventDefault();
             pointerHandled = true;
             var heldMs = 0;

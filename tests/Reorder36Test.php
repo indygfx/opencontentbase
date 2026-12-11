@@ -212,9 +212,12 @@ final class Reorder36Test extends TestCase
         $this->assertStringContainsString('/chapters/reorder', $body);
         $this->assertStringContainsString('data-id="s1"', $body);
         $this->assertStringContainsString('data-id="c1"', $body);
-        // prompt 37: arrows are THE interface - 4 buttons per row, NO drag handle
+        // prompt 38: single-step arrows are THE interface - up/down in BOTH lists,
+        // NO drag handle, NO top/bottom buttons
         $this->assertStringNotContainsString('drag-handle', $body);
-        foreach (['data-move="up"', 'data-move="down"', 'data-move="top"', 'data-move="bottom"'] as $needle) {
+        $this->assertStringNotContainsString('data-move="top"', $body);
+        $this->assertStringNotContainsString('data-move="bottom"', $body);
+        foreach (['data-move="up"', 'data-move="down"'] as $needle) {
             $this->assertGreaterThanOrEqual(2, substr_count($body, $needle), $needle . ' present in BOTH lists (one per row)');
         }
     }
@@ -244,8 +247,9 @@ final class Reorder36Test extends TestCase
         // request shape: full order as ids[] FormData, same endpoints
         $this->assertStringContainsString("fd.append('ids[]', id)", $js);
         $this->assertStringContainsString("data-reorder-url", $js);
-        // top/bottom: one tap = one immediate request
-        $this->assertStringContainsString('data-move="top"', (string)file_get_contents($this->base . '/modules/Writing/templates/project.php'));
+        // prompt 38: top/bottom request paths removed
+        $this->assertStringNotContainsString("move === 'top'", $js);
+        $this->assertStringNotContainsString("move === 'bottom'", $js);
         // keyboard autorepeat path
         $this->assertStringContainsString('keydown', $js);
         $this->assertStringContainsString('autorepeat fires repeated keydowns', $js);
@@ -256,7 +260,7 @@ final class Reorder36Test extends TestCase
         $css = (string)file_get_contents($this->base . '/public/assets/css/master.css');
         $this->assertStringContainsString('body.is-offline .reorder-controls { display: none; }', $css, 'cluster hidden offline (write action)');
         $this->assertStringContainsString('min-width: 44px;', $css, '44px touch targets');
-        $this->assertStringContainsString('@media (max-width: 480px)', $css, 'narrow-screen: cluster wraps in its cell');
+        $this->assertStringNotContainsString('@media (max-width: 480px)', $css, 'prompt 38: 2-button cluster needs no wrap - media query removed, gap closed');
         $this->assertStringNotContainsString('drag-handle', $css);
         $this->assertStringNotContainsString('reorder-placeholder', $css);
         $this->assertStringNotContainsString('reorder-dragging', $css);
@@ -266,19 +270,22 @@ final class Reorder36Test extends TestCase
         $this->assertSame(0, (int)preg_match('/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/', $outside), 'whitelist green');
     }
 
-    public function testSwV15AndI18nParity(): void
+    public function testSwV16AndI18nParityWithRemovedKeys(): void
     {
         $sw = (string)file_get_contents($this->base . '/public/sw.js');
-        $this->assertStringContainsString("const VERSION = 'v15'", $sw);
+        $this->assertStringContainsString("const VERSION = 'v16'", $sw);
         $counts = [];
         foreach (['en', 'de', 'es', 'fr'] as $code) {
             $src = (string)file_get_contents($this->base . '/lang/' . $code . '/writing.php');
-            foreach (['move_up', 'move_down', 'move_to_top', 'move_to_bottom', 'reorder_failed'] as $key) {
+            foreach (['move_up', 'move_down', 'reorder_failed'] as $key) {
                 $this->assertStringContainsString("'" . $key . "'", $src, $code . ' missing ' . $key);
             }
-            $this->assertStringNotContainsString("'drag_handle'", $src, $code . ': DnD key removed cleanly');
+            // prompt 38: removed keys are GONE (not just empty) in all four files
+            $this->assertStringNotContainsString("'drag_handle'", $src, $code . ': DnD key removed');
+            $this->assertStringNotContainsString("'move_to_top'", $src, $code . ': top key removed');
+            $this->assertStringNotContainsString("'move_to_bottom'", $src, $code . ': bottom key removed');
             $counts[] = preg_match_all("/^\s*'[^']+'\s*=>/m", $src);
         }
-        $this->assertSame([$counts[0], $counts[0], $counts[0], $counts[0]], $counts, 'writing parity');
+        $this->assertSame([$counts[0], $counts[0], $counts[0], $counts[0]], $counts, 'writing parity with keys removed');
     }
 }

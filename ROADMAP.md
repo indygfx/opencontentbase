@@ -205,6 +205,10 @@ top/bottom jump buttons, local DOM reorder + throttled sync (<=1 req/500 ms +
 final on release), revert-to-last-confirmed on failure, cluster hidden
 offline. Order model + endpoints unchanged. SW v15.
 
+**Done:** prompt 38 - move-to-top/bottom (⤒/⤓) removed completely (buttons in
+both lists, app.js branches, i18n keys x4); single-step up/down arrows with
+hold-to-repeat + throttled sync remain THE sorting interface. SW v16.
+
 **Done:** prompt 24 - story header shows the sharing avatar stack next to the
 title (same partial/mechanics as the overview; links to setup for the owner,
 no stack without members) and users can upload their own avatar on `/profile`

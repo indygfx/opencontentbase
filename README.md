@@ -248,35 +248,31 @@ lands there) -> form save -> everything persisted -> the outline list shows the
 new name -> the outline edit view shows the grey "Outline address" line with
 the hint instead of an input.
 
-## ONE story order - sorting via arrow buttons (prompt 37)
+## ONE story order - sorting via single-step arrows (prompt 38)
 
-- **Single authority (unchanged from prompt 36):** `chapter_synopses.position`;
+- **Single authority (prompt 36, unchanged):** `chapter_synopses.position`;
   chapters derive their order via the assigned synopsis. Endpoints
   `POST /writing/{id}/synopses/reorder` and `.../chapters/reorder` (full ordered
   id list, chapter reorder re-sorts the outline in parallel, unassigned-anchor
   rule, foreign ids 404, JSON `{ok:true}`).
-- **The arrows are THE sorting interface** (drag & drop was removed after real-
-  device testing - the lesson is noted here deliberately): each row has a
-  compact cluster of four 44px buttons - up / down / to-top / to-bottom - with
-  i18n aria-labels. On narrow screens the cluster wraps inside its cell
-  (<= 480px) and the table scrolls horizontally.
-- **Hold-to-repeat with acceleration:** press-and-hold up/down moves the row
-  repeatedly - first repeat after 350 ms, then every 350 ms; after 1000 ms of
-  holding the interval drops to 100 ms. Stops on release / pointerleave /
-  pointercancel. Keyboard users get native keydown autorepeat on the focused
-  button for free. Top/bottom: one tap = one immediate request.
-- **Endpoint economy:** while holding, the DOM reorders locally (instant
-  feedback); the full new order syncs at most once per 500 ms plus one final
-  sync on release - never one request per row. The last server-confirmed order
-  is kept; on failure the DOM reverts to it + error toast.
-- **Offline:** the cluster is hidden under `body.is-offline` (write action).
+- **THE sorting interface is exactly one interaction: the single-step up/down
+  arrows** per row (44px, i18n aria-labels, owner-only, hidden under
+  `body.is-offline`). Tap = neighbor swap; **hold = accelerated repeat**
+  (first repeat after 350 ms, then every 350 ms, dropping to 100 ms after
+  1000 ms of holding; stops on release/leave/cancel; keyboard gets native
+  keydown autorepeat on the focused button). Drag & drop and move-to-top/bottom
+  were removed after device testing - do not re-add without a device test.
+- **Endpoint economy:** the DOM reorders locally while holding; the full new
+  order (FormData `ids[]`) syncs at most once per 500 ms plus one final sync on
+  release - never one request per row. Last server-confirmed order is kept;
+  on failure the DOM reverts to it + error toast.
 - Export ZIP and offline manifest follow the story order.
 
-**Manual phone checklist:** tap up once -> neighbor swap; HOLD up across
-several rows with acceleration -> release -> order synced (network tab shows
-~one request per 0.5 s while holding, not one per row); to-bottom -> row jumps
-to the end -> reload -> persisted; same in the other list -> outline re-sorts
-in parallel; buttons hidden in airplane mode; export ZIP follows story order.
+**Manual phone checklist:** tap up/down -> neighbor swap; HOLD up ->
+accelerated run across several rows, throttled sync (network tab: max one
+request per 500 ms while holding); reload -> persisted; same in the other
+list -> both stay consistent; buttons hidden in airplane mode; export ZIP
+follows the story order.
 
 ## Architecture
 
