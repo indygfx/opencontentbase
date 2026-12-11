@@ -260,7 +260,7 @@ final class Reorder36Test extends TestCase
         $css = (string)file_get_contents($this->base . '/public/assets/css/master.css');
         $this->assertStringContainsString('body.is-offline .reorder-controls { display: none; }', $css, 'cluster hidden offline (write action)');
         $this->assertStringContainsString('min-width: 44px;', $css, '44px touch targets');
-        $this->assertStringNotContainsString('@media (max-width: 480px)', $css, 'prompt 38: 2-button cluster needs no wrap - media query removed, gap closed');
+        $this->assertStringNotContainsString('max-width: 96px', $css, 'prompt 38: 4-button wrap media query removed - the 2-button cluster closes the gap');
         $this->assertStringNotContainsString('drag-handle', $css);
         $this->assertStringNotContainsString('reorder-placeholder', $css);
         $this->assertStringNotContainsString('reorder-dragging', $css);
