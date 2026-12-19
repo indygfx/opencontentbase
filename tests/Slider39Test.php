@@ -113,7 +113,7 @@ final class Slider39Test extends TestCase
         $this->setChapterBody(implode("\n\n", [$this->para(200), $this->para(150), $this->para(120), $this->para(100)]));
         $slides = $this->slider()->slides($this->owner, 'seed');
         $this->assertNotEmpty($slides, 'long text included');
-        $words = preg_split('/\s+/u', trim(str_replace('\u2026', '', $slides[0]['text']))); // trailing ellipsis is not a word
+        $words = preg_split('/\s+/u', trim(str_replace("\u{2026}", '', $slides[0]['text']))); // trailing ellipsis is not a word
         $this->assertLessThanOrEqual(80, count($words), 'excerpt still capped at MAX_WORDS');
     }
 

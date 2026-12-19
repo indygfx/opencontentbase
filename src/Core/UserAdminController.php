@@ -134,6 +134,7 @@ final class UserAdminController
             'csrf' => $this->csrf,
             'error' => $flash['error'] ?? null,
             'success' => $flash['success'] ?? null,
+            'slides' => $flash['slides'] ?? [], // prompt 39: slider on the admin view
         ]);
         return Response::html($this->view->render('templates/layout.php', [
             'title' => t('core', 'users_title'),

@@ -149,6 +149,15 @@ final class StorySliderTest extends TestCase
 
     private function createChapter(string $slug, string $body): void
     {
+        // prompt 39: slider blocks need strictly >20 words - pad short fixture paragraphs
+        $body = implode("\n\n", array_map(function (string $para): string {
+            $words = preg_split('/\s+/u', trim($para)) ?: [];
+            while (count($words) <= 20) {
+                $words[] = 'filler';
+            }
+            return implode(' ', $words);
+        }, preg_split('/\n\s*\n/', $body) ?: []));
+
         $this->db->run(
             "INSERT INTO chapter_synopses (id, project_id, slug, title) VALUES (?, 'p1', ?, ?)",
             ['syn-' . $slug, 'syn-' . $slug, 'Chapter ' . $slug]
