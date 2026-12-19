@@ -20,6 +20,7 @@ final class StorySlider
     private const MAX_SLIDES = 3;
     private const MAX_WORDS = 80;
     private const MIN_PARAGRAPHS = 3;
+    private const MIN_WORDS = 20; // prompt 39: a slider block qualifies only with MORE than 20 words (strictly)
 
     public function __construct(private Database $db)
     {
@@ -89,6 +90,15 @@ final class StorySlider
             if (count($paragraphs) <= self::MIN_PARAGRAPHS) {
                 continue;
             }
+            // prompt 39: only blocks with strictly MORE than 20 words qualify
+            // (word count on the plain text as the slider displays it)
+            $paragraphs = array_values(array_filter(
+                $paragraphs,
+                fn (string $p): bool => $this->wordCount($this->plain($p)) > self::MIN_WORDS
+            ));
+            if ($paragraphs === []) {
+                continue;
+            }
             $key = $row['project_id'] . '/' . $row['chapter_slug'];
             $chapters[$key] = [
                 'project_id' => (string)$row['project_id'],
@@ -99,6 +109,16 @@ final class StorySlider
             ];
         }
         return $chapters;
+    }
+
+    /** Word count: trim, split on whitespace, count the parts. */
+    private function wordCount(string $text): int
+    {
+        $text = trim($text);
+        if ($text === '') {
+            return 0;
+        }
+        return count(preg_split('/\s+/u', $text) ?: []);
     }
 
     /** @return list<string> */

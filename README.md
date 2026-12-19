@@ -274,6 +274,27 @@ request per 500 ms while holding); reload -> persisted; same in the other
 list -> both stay consistent; buttons hidden in airplane mode; export ZIP
 follows the story order.
 
+## Excerpt slider (prompt 39)
+
+- **Where:** shared partial `templates/_story_slider.php`, rendered by the
+  writing dashboard AND the admin view (`/users`) with the SAME selection logic
+  (`StorySlider::slides()` over the current user's own stories).
+- **Content filter:** a text block qualifies only with strictly MORE than 20
+  words (trim + whitespace split, counted on the plain text as displayed;
+  exactly 20 = excluded, 21 = included). Chapters additionally need more than 3
+  paragraphs; excerpts stay capped at 80 words, plain text (no markdown). If
+  nothing qualifies, no slider markup is rendered at all (no empty shell).
+- **Uniform height:** the content area gets one height measured from the
+  tallest current block after render (JS measurement via a temporary
+  static/hidden `is-measuring` state - pure CSS stretch cannot measure content),
+  recomputed on window resize (debounced 150 ms). Height is constant per content
+  set, so sliding never jumps vertically; mobile and desktop behave the same.
+
+**Manual phone checklist:** open the dashboard -> all slides same height, no
+vertical jump while sliding -> rotate the phone -> height adapts -> a very short
+teaser no longer appears in the slider -> the admin view (/users) shows the
+slider too.
+
 ## Architecture
 
 - **Generic content objects**: `content_objects` (UUID, `type`, `slug`) instead of a fixed `pages` table in the core; modules bring their own tables.

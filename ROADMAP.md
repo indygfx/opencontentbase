@@ -209,6 +209,11 @@ offline. Order model + endpoints unchanged. SW v15.
 both lists, app.js branches, i18n keys x4); single-step up/down arrows with
 hold-to-repeat + throttled sync remain THE sorting interface. SW v16.
 
+**Done:** prompt 39 - slider on the admin view too (shared partial, same
+StorySlider selection via a provider wired in App), uniform height from the
+tallest current block (JS measure + 150 ms resize debounce), strictly >20
+words filter (20 excluded / 21 included, empty set renders no slider). SW v17.
+
 **Done:** prompt 24 - story header shows the sharing avatar stack next to the
 title (same partial/mechanics as the overview; links to setup for the owner,
 no stack without members) and users can upload their own avatar on `/profile`

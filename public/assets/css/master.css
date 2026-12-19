@@ -342,7 +342,9 @@ body.is-offline tr.is-online-only td[data-offline-hint]::after {
 /* The ACTIVE slide sits in the flow and defines the container height, so long
    excerpts grow the slider box instead of overflowing it (all viewports);
    inactive slides stay absolute for the opacity cross-fade. */
-.story-slides { position: relative; }
+.story-slides { position: relative; transition: height 0.2s ease; }
+/* prompt 39: while measuring the tallest block a slide is laid out statically but invisible */
+.story-slide.is-measuring { position: static; visibility: hidden; }
 .story-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1s ease-in-out; pointer-events: none; }
 .story-slide.is-active { position: static; opacity: 1; pointer-events: auto; }
 .story-slide blockquote { margin: 0 0 0.75rem 0; color: var(--slider-text); font-size: 1.15rem; line-height: 1.6; font-style: italic; }

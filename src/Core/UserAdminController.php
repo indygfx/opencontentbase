@@ -19,13 +19,27 @@ final class UserAdminController
         private View $view,
         private Csrf $csrf
     ) {
+        $this->slidesProvider = null;
+    }
+
+    /** @var callable(User): list<array<string, mixed>>|null */
+    private $slidesProvider;
+
+    /** @param callable(User): list<array<string, mixed>>|null $slidesProvider */
+    public function setSlidesProvider(?callable $slidesProvider): void
+    {
+        $this->slidesProvider = $slidesProvider;
     }
 
     public function index(User $user): Response
     {
+        // prompt 39: the admin view shows the same excerpt slider as the writing
+        // dashboard - same selection logic (StorySlider over the user's own stories)
+        $slides = $this->slidesProvider !== null ? ($this->slidesProvider)($user) : [];
         return $this->page($user, [
             'error' => null,
             'success' => null,
+            'slides' => $slides,
         ]);
     }
 

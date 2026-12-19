@@ -1,3 +1,4 @@
+<?php include __DIR__ . '/_story_slider.php'; ?>
 <section class="card">
     <h1><?= e(t('core', 'users_title')) ?></h1>
     <?php if (!empty($error)): ?>

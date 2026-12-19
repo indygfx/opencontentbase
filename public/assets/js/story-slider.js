@@ -12,6 +12,35 @@
     }
     var slides = slider.querySelectorAll('.story-slide');
     var dots = slider.querySelectorAll('.story-slider-nav button');
+
+    /* Prompt 39: uniform slider height - the content area gets ONE height,
+       measured from the tallest current slide (blocks are absolutely stacked,
+       so each is measured in a temporary static+hidden state). Recomputed on
+       window resize, debounced 150 ms. The height is constant per content set,
+       so sliding never jumps vertically. Runs before the single-slide early
+       return: a one-slide slider still gets its measured height. */
+    var wrap = slider.querySelector('.story-slides');
+    var RESIZE_DEBOUNCE_MS = 150;
+    function measureTallest() {
+        var max = 0;
+        slides.forEach(function (slide) {
+            slide.classList.add('is-measuring');
+            if (slide.offsetHeight > max) { max = slide.offsetHeight; }
+            slide.classList.remove('is-measuring');
+        });
+        if (max > 0) { wrap.style.height = max + 'px'; }
+    }
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+        if (resizeTimer !== null) { clearTimeout(resizeTimer); }
+        resizeTimer = setTimeout(function () {
+            wrap.style.height = '';
+            measureTallest();
+        }, RESIZE_DEBOUNCE_MS);
+    });
+    measureTallest();
+    window.addEventListener('load', measureTallest);
+
     if (slides.length < 2) {
         return;
     }

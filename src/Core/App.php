@@ -169,6 +169,8 @@ final class App
         $this->router->get('/avatars/{user}', fn ($params, $user) => $controller->avatarImage($user, $params['user']), ['user']);
 
         $admin = new UserAdminController($this->db, $this->auth, $this->view, $this->csrf);
+        // prompt 39: admin view gets the same slider content selection as the writing dashboard
+        $admin->setSlidesProvider(fn (User $user): array => (new \Writing\StorySlider($this->db))->slides($user, (string)($_COOKIE['cb_csrf'] ?? '')));
         $this->router->get('/users', fn ($params, $user) => $admin->index($user), ['admin']);
         $this->router->post('/users', fn ($params, $user) => $admin->store($user), ['admin']);
         $this->router->post('/users/{id}/role', fn ($params, $user) => $admin->updateRole($user, $params['id']), ['admin']);
