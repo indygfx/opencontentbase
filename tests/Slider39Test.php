@@ -113,7 +113,8 @@ final class Slider39Test extends TestCase
         $this->setChapterBody(implode("\n\n", [$this->para(200), $this->para(150), $this->para(120), $this->para(100)]));
         $slides = $this->slider()->slides($this->owner, 'seed');
         $this->assertNotEmpty($slides, 'long text included');
-        $this->assertLessThanOrEqual(80, count(preg_split('/\s+/u', trim($slides[0]['text']))), 'excerpt still capped at MAX_WORDS');
+        $words = preg_split('/\s+/u', trim(str_replace('\u2026', '', $slides[0]['text']))); // trailing ellipsis is not a word
+        $this->assertLessThanOrEqual(80, count($words), 'excerpt still capped at MAX_WORDS');
     }
 
     /**
@@ -127,7 +128,7 @@ final class Slider39Test extends TestCase
         $view = new View($this->base);
         $writing = new WritingController($this->db, $view, new Csrf($this->db, $this->auth), new ProjectAccess($this->db), new ContentRenderer($this->db, new ModuleRegistry()));
         $body = $writing->index($this->owner)->body();
-        $this->assertStringNotContainsString('story-slider', $body, 'no empty shell, no dots without content');
+        $this->assertStringNotContainsString('class="story-slider"', $body, 'no empty shell, no dots without content (layout still loads story-slider.js)');
     }
 
     /**
@@ -142,15 +143,15 @@ final class Slider39Test extends TestCase
         // same selection logic as the writing dashboard (wired in App.php)
         $admin->setSlidesProvider(fn (User $user): array => (new StorySlider($this->db))->slides($user, 'seed'));
         $body = $admin->index($this->owner)->body();
-        $this->assertStringContainsString('story-slider', $body, 'admin view renders the slider');
+        $this->assertStringContainsString('class="story-slider"', $body, 'admin view renders the slider');
         $this->assertStringContainsString('story-slide', $body);
         // and the writing dashboard renders the same content
         $writing = new WritingController($this->db, $view, new Csrf($this->db, $this->auth), new ProjectAccess($this->db), new ContentRenderer($this->db, new ModuleRegistry()));
         $dash = $writing->index($this->owner)->body();
-        $this->assertStringContainsString('story-slider', $dash);
+        $this->assertStringContainsString('class="story-slider"', $dash);
         // without a provider (e.g. un-wired) the admin view stays slider-free rather than broken
         $admin2 = new UserAdminController($this->db, $this->auth, $view, new Csrf($this->db, $this->auth));
-        $this->assertStringNotContainsString('story-slider', $admin2->index($this->owner)->body());
+        $this->assertStringNotContainsString('class="story-slider"', $admin2->index($this->owner)->body());
     }
 
     public function testHeightLogicNeedles(): void
