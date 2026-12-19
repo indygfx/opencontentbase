@@ -1,6 +1,4 @@
 <?php include dirname(__DIR__, 3) . '/templates/_story_slider.php'; ?>
-</section>
-<?php endif; ?>
 <section class="card">
     <h1><?= e(t('writing', 'stories_title')) ?></h1>
     <?php if (!empty($error)): ?>
