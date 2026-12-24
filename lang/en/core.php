@@ -82,4 +82,7 @@ return [
     'profile_avatar_invalid' => 'Unsupported image type - use JPG, PNG, WebP or GIF.',
     'cancel' => 'Cancel',
     'session_expired' => 'Session expired - please log in again',
+    'role_user' => 'user',
+    'role_editor' => 'editor',
+    'role_admin' => 'admin',
 ];

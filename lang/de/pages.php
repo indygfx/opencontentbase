@@ -43,4 +43,5 @@ return [
     'history_show_all' => 'Alle anzeigen',
     'history_recent' => 'Letzte Revisionen',
     'history_recent_current' => 'Die aktuelle Revision ist die Seite selbst - gelistete Revisionen führen zur Diff-Ansicht.',
+    'slug_title_hint' => 'a-z, 0-9, Bindestrich; leer lassen für automatische Ableitung',
 ];

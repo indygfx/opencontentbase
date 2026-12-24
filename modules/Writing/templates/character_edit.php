@@ -9,7 +9,7 @@
         : '/writing/' . e($projectId) . '/characters' ?>">
         <?= $csrf->field() ?>
         <label for="slug"><?= e(t('pages', 'slug_label')) ?> <small class="muted"><?= e(t('pages', 'slug_hint')) ?></small></label>
-        <input id="slug" name="slug" value="<?= e($character['slug'] ?? '') ?>" placeholder="automatic" pattern="[a-z0-9-]*" title="a-z, 0-9, hyphen; leave empty to derive automatically">
+        <input id="slug" name="slug" value="<?= e($character['slug'] ?? '') ?>" placeholder="<?= e(t('pages', 'slug_placeholder')) ?>" pattern="[a-z0-9-]*" title="<?= e(t('pages', 'slug_title_hint')) ?>">
         <label for="title"><?= e(t('pages', 'title_label')) ?></label>
         <input id="title" name="title" value="<?= e($character['title'] ?? '') ?>" required>
         <label for="body"><?= e(t('writing', 'body_character_label')) ?></label>

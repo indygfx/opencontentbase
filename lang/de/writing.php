@@ -313,4 +313,11 @@ return [
     'move_up' => 'Nach oben',
     'move_down' => 'Nach unten',
     'reorder_failed' => 'Die neue Reihenfolge konnte nicht gespeichert werden.',
+    'outline_field_idea' => 'Idee',
+    'outline_field_blurb' => 'Kurzbeschreibung',
+    'outline_field_synopsis_long' => 'Ausführliche Synopsis',
+    'error_slug_taken_chapter' => 'Ein Kapitel mit diesem Slug existiert bereits in dieser Geschichte.',
+    'error_slug_taken_outline' => 'Ein Kapitel-Outline mit diesem Slug existiert bereits in dieser Geschichte.',
+    'error_slug_taken_character' => 'Eine Figur mit diesem Slug existiert bereits in dieser Geschichte.',
+    'error_slug_taken_background' => 'Ein Hintergrund mit diesem Slug existiert bereits in dieser Geschichte.',
 ];

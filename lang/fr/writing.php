@@ -313,4 +313,11 @@ return [
     'move_up' => 'Monter',
     'move_down' => 'Descendre',
     'reorder_failed' => 'Impossible d’enregistrer le nouvel ordre.',
+    'outline_field_idea' => 'Idée',
+    'outline_field_blurb' => 'Description courte',
+    'outline_field_synopsis_long' => 'Synopsis détaillée',
+    'error_slug_taken_chapter' => 'Un chapitre avec ce slug existe déjà dans cette histoire.',
+    'error_slug_taken_outline' => 'Un plan de chapitre avec ce slug existe déjà dans cette histoire.',
+    'error_slug_taken_character' => 'Un personnage avec ce slug existe déjà dans cette histoire.',
+    'error_slug_taken_background' => 'Un décor avec ce slug existe déjà dans cette histoire.',
 ];

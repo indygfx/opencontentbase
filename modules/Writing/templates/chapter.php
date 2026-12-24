@@ -2,8 +2,9 @@
     <p class="muted"><a href="/writing/<?= e($projectId) ?>">&larr; <?= e($projectTitle) ?></a></p>
     <article>
         <h1><?= e($chapter['title'] ?? $chapter['slug']) ?></h1>
-        <?php if (!empty($chapter['summary'])): ?>
-            <p class="muted"><strong><?= e(t('writing', 'summary')) ?>:</strong> <?= e($chapter['summary']) ?></p>
+        <?php if (!empty($chapter['summary'])): /* prompt 40: synopsis summary renders
+               as safe markdown here too (same renderer as the body) - slider stays plain */ ?>
+            <div class="content summary-block"><strong><?= e(t('writing', 'summary')) ?>:</strong> <?= markdown_html((string)$chapter['summary']) ?></div>
         <?php endif; ?>
         <?php if (($chapter['image_path'] ?? '') !== '' && ($imageVersion ?? null) !== null): ?>
             <img class="chapter-illustration" src="/writing/<?= e($projectId) ?>/chapters/<?= e($chapter['slug']) ?>/image?v=<?= (int)$imageVersion ?>" alt="<?= e((string)($chapter['title'] ?? $chapter['slug'])) ?>">

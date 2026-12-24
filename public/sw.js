@@ -15,7 +15,7 @@
    VERSION keys are deleted. The app shows an "update available" toast
    (app.js listens for updatefound/controllerchange). */
 
-const VERSION = 'v17'; // prompt 39 (slider: admin view + uniform height + 20-word filter)
+const VERSION = 'v18'; // prompt 40 (edit-view i18n audit, stacked sort arrows, synopsis markdown, unified line-height)
 const STATIC_CACHE = 'ocb-static-' + VERSION;
 const PAGE_CACHE = 'ocb-pages-' + VERSION;
 const OFFLINE_URL = '/offline.html';

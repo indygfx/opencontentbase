@@ -72,7 +72,7 @@ final class ChapterController
         $slug = slugify($slugInput ?: $synopsis['title']);
         $error = $this->validate($slug);
         if ($error === null && $slugInput !== '' && $this->slugTaken($projectId, $slug)) {
-            $error = 'A chapter with that slug already exists in this story.';
+            $error = t('writing', 'error_slug_taken_chapter');
         }
         if ($error !== null) {
             return $this->editError($user, $projectId, null, $slugInput, $body, $error, $synopsis);
@@ -255,7 +255,7 @@ final class ChapterController
         if ($newSlug !== $slug) {
             $error = $this->validate($newSlug);
             if ($error === null && $this->slugTaken($projectId, $newSlug)) {
-                $error = 'A chapter with that slug already exists in this story.';
+                $error = t('writing', 'error_slug_taken_chapter');
             }
         } else {
             $error = null;

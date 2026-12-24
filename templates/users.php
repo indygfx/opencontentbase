@@ -43,7 +43,7 @@
                             <?= $csrf->field() ?>
                             <select name="role">
                                 <?php foreach (['user', 'editor', 'admin'] as $r): ?>
-                                    <option value="<?= e($r) ?>" <?= $u['role'] === $r ? 'selected' : '' ?>><?= e($r) ?></option>
+                                    <option value="<?= e($r) ?>" <?= $u['role'] === $r ? 'selected' : '' ?>><?= e(t('core', 'role_' . $r)) ?></option>
                                 <?php endforeach; ?>
                             </select>
                             <button type="submit"><?= e(t('core', 'users_set_role')) ?></button>

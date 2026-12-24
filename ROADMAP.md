@@ -214,6 +214,12 @@ StorySlider selection via a provider wired in App), uniform height from the
 tallest current block (JS measure + 150 ms resize debounce), strictly >20
 words filter (20 excluded / 21 included, empty set renders no slider). SW v17.
 
+**Done:** prompt 40 - edit-view i18n audit (outline labels, slug hints,
+slug-taken errors, role labels -> keys x4 + blacklist guard test), sort arrows
+stacked vertically (44px stepper), synopsis summary renders safe markdown in
+the chapter view (slider stays plain), unified --prose-line-height: 1.8 for
+editor prose + reading views. SW v18.
+
 **Done:** prompt 24 - story header shows the sharing avatar stack next to the
 title (same partial/mechanics as the overview; links to setup for the owner,
 no stack without members) and users can upload their own avatar on `/profile`

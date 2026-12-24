@@ -43,4 +43,5 @@ return [
     'history_show_all' => 'Show all',
     'history_recent' => 'Recent revisions',
     'history_recent_current' => 'The current revision is the page itself - listed revisions link to their diff view.',
+    'slug_title_hint' => 'a-z, 0-9, hyphen; leave empty to derive automatically',
 ];

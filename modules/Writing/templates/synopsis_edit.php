@@ -23,7 +23,7 @@
         ) ?></p>
         <?php else: ?>
         <label for="slug"><?= e(t('pages', 'slug_label')) ?> <small class="muted"><?= e(t('pages', 'slug_hint')) ?></small></label>
-        <input id="slug" name="slug" value="<?= e($synopsis['slug'] ?? '') ?>" placeholder="automatic" pattern="[a-z0-9-]*" title="a-z, 0-9, hyphen; leave empty to derive automatically">
+        <input id="slug" name="slug" value="<?= e($synopsis['slug'] ?? '') ?>" placeholder="<?= e(t('pages', 'slug_placeholder')) ?>" pattern="[a-z0-9-]*" title="<?= e(t('pages', 'slug_title_hint')) ?>">
         <?php endif; ?>
         <label for="summary"><?= e(t('writing', 'summary')) ?> <small class="muted"><?= e(t('writing', 'summary_hint')) ?></small></label>
         <textarea id="summary" name="summary" rows="6" data-editor="tiptap" data-editor-placeholder="<?= e(t('writing', 'summary_placeholder')) ?>" placeholder="<?= e(t('writing', 'summary_placeholder')) ?>"><?= e($synopsis['summary_text'] ?? '') ?></textarea>

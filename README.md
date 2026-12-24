@@ -295,6 +295,32 @@ vertical jump while sliding -> rotate the phone -> height adapts -> a very short
 teaser no longer appears in the slider -> the admin view (/users) shows the
 slider too.
 
+## Polish pass (prompt 40)
+
+- **Edit views fully localized:** all edit/admin templates use i18n keys only
+  (audit fixed: outline field labels like "Short Description", the slug
+  placeholder/title hint, the slug-taken error messages, the admin role
+  labels). A static blacklist guard (tests/Polish40Test) scans the audited
+  templates with PHP blocks/comments stripped and fails on hardcoded English
+  UI literals.
+- **Sort arrows are a vertical stepper:** up above down at the row edge, one
+  44px-wide cluster (fits 360px rows; table scrolls horizontally if needed).
+  Hold-to-repeat + throttled sync unchanged.
+- **Synopsis markdown coverage:** outline view, chapter view (incl. the
+  synopsis summary block), character/background views and the dashboard
+  outline fields all render through the safe markdown renderer (escape-then-
+  format, whitelisted subset). The excerpt SLIDER stays plain text -
+  documented exception. The outline TABLE cell stays a truncated plain preview.
+- **Unified line spacing:** one `--prose-line-height: 1.8` in `:root`, used by
+  BOTH the editor prose (`.editor-prose`, editor.css - outside the bundle)
+  and the reading views (`.content`). Prose headlines at 120% scaling
+  untouched.
+
+**Manual phone checklist:** switch UI language -> edit views localized; sort
+arrows sit above each other, hold-to-repeat works; a formatted synopsis
+(bold/list) renders in chapter view and outline; reading text breathes
+like the editor text (360px + desktop).
+
 ## Architecture
 
 - **Generic content objects**: `content_objects` (UUID, `type`, `slug`) instead of a fixed `pages` table in the core; modules bring their own tables.

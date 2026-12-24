@@ -14,11 +14,13 @@ use Core\ImageStore;
 
 final class WritingController
 {
-    private const OUTLINE_FIELDS = [
-        'idea' => 'Idea',
-        'blurb' => 'Short Description',
-        'synopsis_long' => 'Extended Synopsis',
-    ];
+    private const OUTLINE_FIELDS = ['idea', 'blurb', 'synopsis_long'];
+
+    /** prompt 40: outline field labels are i18n keys, not hardcoded English */
+    private function outlineLabel(string $field): string
+    {
+        return t('writing', 'outline_field_' . $field);
+    }
 
     private RelationshipController $relationships;
     private ProjectProgress $progress;
@@ -208,7 +210,7 @@ final class WritingController
 
     public function outlineEdit(User $user, string $id, string $field): Response
     {
-        if (!isset(self::OUTLINE_FIELDS[$field])) {
+        if (!in_array($field, self::OUTLINE_FIELDS, true)) {
             return $this->notFound($user);
         }
         $project = $this->findProject($id);
@@ -219,10 +221,10 @@ final class WritingController
             return $this->forbidden($user);
         }
         return $this->page($user, 'modules/Writing/templates/outline_edit.php', [
-            'title' => self::OUTLINE_FIELDS[$field] . ': ' . (string)$project['title'],
+            'title' => $this->outlineLabel($field) . ': ' . (string)$project['title'],
             'project' => $project,
             'field' => $field,
-            'label' => self::OUTLINE_FIELDS[$field],
+            'label' => $this->outlineLabel($field),
             'text' => (string)$project[$field],
             'error' => null,
         ]);
@@ -230,7 +232,7 @@ final class WritingController
 
     public function outlineUpdate(User $user, string $id, string $field): Response
     {
-        if (!isset(self::OUTLINE_FIELDS[$field])) {
+        if (!in_array($field, self::OUTLINE_FIELDS, true)) {
             return $this->notFound($user);
         }
         $project = $this->findProject($id);

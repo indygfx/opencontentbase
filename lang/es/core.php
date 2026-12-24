@@ -82,4 +82,7 @@ return [
     'profile_avatar_invalid' => 'Tipo de imagen no admitido: usa JPG, PNG, WebP o GIF.',
     'cancel' => 'Cancelar',
     'session_expired' => 'Sesión caducada: inicia sesión de nuevo',
+    'role_user' => 'usuario',
+    'role_editor' => 'editor',
+    'role_admin' => 'admin',
 ];

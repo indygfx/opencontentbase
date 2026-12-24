@@ -46,7 +46,7 @@ final class ChapterSynopsisController
         $slug = slugify($slugInput ?: $title);
         $error = $this->validate($title, $slug);
         if ($error === null && $slugInput !== '' && $this->slugTaken($projectId, $slug)) {
-            $error = 'A chapter outline with that slug already exists in this story.';
+            $error = t('writing', 'error_slug_taken_outline');
         }
         if ($error !== null) {
             return $this->formError($user, $projectId, null, $slugInput, $title, $summary, $error);

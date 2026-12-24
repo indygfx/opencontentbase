@@ -4,6 +4,7 @@
    hand-maintained editor stylesheet and uses the same variables, so child
    themes cover the editor as well. */
 :root {
+    --prose-line-height: 1.8; /* prompt 40: ONE line spacing for editor prose AND reading views */
     /* Base */
     --ink: #1f2430;
     --muted: #6b7280;
@@ -127,7 +128,7 @@ form.inline { display: inline; margin: 0; }
 .error { color: var(--error); }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; }
 .narrow { max-width: 24rem; margin: 3rem auto; }
-.content { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; }
+.content { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; line-height: var(--prose-line-height); }
 .content table { border: 1px solid var(--line); }
 /* F13: rendered Markdown never overflows the reading column (any viewport) */
 .content img, .content pre, .content table { max-width: 100%; }
@@ -302,10 +303,11 @@ img.avatar, .avatar-img { object-fit: cover; }
     border-radius: 6px;
     margin-block: 1rem;
 }
-/* Prompt 38: sorting is the compact 2-button cluster (single-step up/down,
-   hold-to-repeat), one story order. 2 x 44px fits even narrow rows; the table
-   scrolls horizontally via .table-scroll when needed. */
+/* Prompt 40: sorting is the compact VERTICAL stepper (up above down) at the row
+   edge - one story order, hold-to-repeat. Cluster width = one 44px button, so
+   even 360px rows stay intact; the table scrolls horizontally via .table-scroll. */
 .reorder-controls { white-space: nowrap; }
+.reorder-controls .reorder-btn { display: block; }
 .reorder-controls .reorder-btn {
     min-width: 44px;
     min-height: 44px;

@@ -313,4 +313,11 @@ return [
     'move_up' => 'Move up',
     'move_down' => 'Move down',
     'reorder_failed' => 'Could not save the new order.',
+    'outline_field_idea' => 'Idea',
+    'outline_field_blurb' => 'Short Description',
+    'outline_field_synopsis_long' => 'Extended Synopsis',
+    'error_slug_taken_chapter' => 'A chapter with that slug already exists in this story.',
+    'error_slug_taken_outline' => 'A chapter outline with that slug already exists in this story.',
+    'error_slug_taken_character' => 'A character with that slug already exists in this story.',
+    'error_slug_taken_background' => 'A background with that slug already exists in this story.',
 ];

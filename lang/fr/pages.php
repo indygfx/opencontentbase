@@ -41,4 +41,5 @@ return [
     'history_show_all' => 'Tout afficher',
     'history_recent' => 'Révisions récentes',
     'history_recent_current' => 'La révision actuelle est la page elle-même - les révisions listées mènent à leur vue de diff.',
+    'slug_title_hint' => 'a-z, 0-9, tiret ; vide pour dériver automatiquement',
 ];

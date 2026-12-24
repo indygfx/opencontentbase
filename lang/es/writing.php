@@ -313,4 +313,11 @@ return [
     'move_up' => 'Subir',
     'move_down' => 'Bajar',
     'reorder_failed' => 'No se pudo guardar el nuevo orden.',
+    'outline_field_idea' => 'Idea',
+    'outline_field_blurb' => 'Descripción breve',
+    'outline_field_synopsis_long' => 'Sinopsis extensa',
+    'error_slug_taken_chapter' => 'Ya existe un capítulo con ese slug en esta historia.',
+    'error_slug_taken_outline' => 'Ya existe un esquema de capítulo con ese slug en esta historia.',
+    'error_slug_taken_character' => 'Ya existe un personaje con ese slug en esta historia.',
+    'error_slug_taken_background' => 'Ya existe un fondo con ese slug en esta historia.',
 ];
