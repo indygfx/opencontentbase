@@ -76,6 +76,10 @@ final class Polish40Test extends TestCase
         );
         $this->owner = User::fromRow($this->db->one("SELECT id, username, role, language, theme, avatar FROM users WHERE id = 'a1'"));
         $this->db->run("INSERT INTO projects (id, owner_id, title) VALUES ('p1', 'a1', 'Novel')");
+        $this->db->run(
+            'INSERT INTO users (id, username, password, role) VALUES (?, ?, ?, ?)',
+            ['u2', 'bob', password_hash('x1234567', PASSWORD_BCRYPT), 'editor']
+        ); // second user so the admin view renders a role select
         $this->db->run("INSERT INTO chapter_synopses (id, project_id, slug, title, summary_text) VALUES ('s1', 'p1', 'o1', 'Outline One', '**Fett** und Liste:\n\n- a\n- b')");
         $this->db->run("INSERT INTO content_objects (id, type, slug, owner_id) VALUES ('s1', 'chapter_synopsis', 'o1', 'a1')");
         $this->db->run("INSERT INTO chapters (id, project_id, chapter_synopsis_id, slug) VALUES ('c1', 'p1', 's1', 'ch1')");
