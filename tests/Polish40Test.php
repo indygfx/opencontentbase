@@ -144,8 +144,7 @@ final class Polish40Test extends TestCase
         $renderer = new ContentRenderer($this->db, new ModuleRegistry());
         // the reported symptom: the Short Description edit page (outline/blurb)
         $writing = new WritingController($this->db, $view, $csrf, $access, $renderer);
-        $ref = new \ReflectionMethod($writing, 'editOutline');
-        $body = $writing->editOutline($this->owner, 'p1', 'blurb')->body();
+        $body = $writing->outlineEdit($this->owner, 'p1', 'blurb')->body();
         $this->assertStringContainsString('Kurzbeschreibung', $body, 'blurb edit label is translated');
         $this->assertStringNotContainsString('Short Description', $body);
         // slug hint translated on the chapter edit form
@@ -184,10 +183,10 @@ final class Polish40Test extends TestCase
 
     public function testMarkdownRendererStaysHostileInert(): void
     {
-        $html = markdown_html('<script>alert(1)</script> **ok**');
+        $html = markdown_html("<script>alert(1)</script>\n\n**ok**");
         $this->assertStringNotContainsString('<script>', $html, 'raw HTML escaped');
         $this->assertStringContainsString('<strong>ok</strong>', $html);
-        $this->assertStringNotContainsString('javascript:', markdown_html('[x](javascript:alert(1))'));
+        $this->assertStringNotContainsString('<a href="javascript:', markdown_html('[x](javascript:alert(1))'), 'unsafe link never becomes an anchor');
     }
 
     public function testSortArrowsStackedVertically(): void

@@ -186,7 +186,7 @@ final class EditViewsTest extends TestCase
         // the global rules stay exactly as before (pixel-identical read views)
         $this->assertStringContainsString('main { max-width: 52rem; margin: 1.5rem auto; padding: 0 1rem; }', $base);
         $this->assertStringContainsString('.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; }', $base);
-        $this->assertStringContainsString('.content { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; }', $base);
+        $this->assertStringContainsString('.content { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; line-height: var(--prose-line-height); }', $base); // prompt 40
         // quiet button variant exists in base (inert without usage)
         $this->assertStringContainsString('.button-secondary { background: transparent; border: 1px solid var(--line); color: var(--ink); }', $base);
         // whitelist rule stays green (margins only, no color literals added)
@@ -226,7 +226,7 @@ final class EditViewsTest extends TestCase
         $css = (string)file_get_contents($this->base . '/public/assets/css/editor.css');
         $base = substr($css, 0, (int)strpos($css, '@media'));
         $this->assertMatchesRegularExpression(
-            '/\.editor-prose \{[^}]*outline: none;[^}]*min-height: 9rem;[^}]*line-height: 1\.8;[^}]*font-size: 120%;[^}]*\}/s',
+            '/\.editor-prose \{[^}]*outline: none;[^}]*min-height: 9rem;[^}]*line-height: var\(--prose-line-height\);[^}]*font-size: 120%;[^}]*\}/s',
             $base,
             'prose comfort typography in base rules (desktop AND mobile)'
         );
