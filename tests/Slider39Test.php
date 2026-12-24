@@ -175,7 +175,7 @@ final class Slider39Test extends TestCase
     public function testSwV17AndI18nUnchanged(): void
     {
         $sw = (string)file_get_contents($this->base . '/public/sw.js');
-        $this->assertStringContainsString("const VERSION = 'v17'", $sw);
+        $this->assertMatchesRegularExpression("/const VERSION = 'v(17|1\\d)'/", $sw); // prompt 40 bumped to v18
         $counts = [];
         foreach (['en', 'de', 'es', 'fr'] as $code) {
             $counts[] = preg_match_all("/^\s*'[^']+'\s*=>/m", (string)file_get_contents($this->base . '/lang/' . $code . '/writing.php'));

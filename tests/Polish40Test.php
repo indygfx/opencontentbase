@@ -145,22 +145,19 @@ final class Polish40Test extends TestCase
         // the reported symptom: the Short Description edit page (outline/blurb)
         $writing = new WritingController($this->db, $view, $csrf, $access, $renderer);
         $body = $writing->outlineEdit($this->owner, 'p1', 'blurb')->body();
-        $this->assertStringContainsString('Kurzbeschreibung', $body, 'blurb edit label is translated');
-        $this->assertStringNotContainsString('Short Description', $body);
+        $this->assertStringContainsString('Kurzbeschreibung', $body, 'A: blurb label de');
+        $this->assertStringNotContainsString('Short Description', $body, 'B: no en label');
         // slug hint translated on the chapter edit form
         $chapters = new ChapterController($this->db, $view, $csrf, $access, $renderer, new ChapterSynopsisController($this->db, $view, $csrf, $access, $renderer));
         $body2 = $chapters->edit($this->owner, 'p1', 'ch1')->body();
-        $this->assertStringContainsString('automatische Ableitung', $body2);
-        $this->assertStringNotContainsString('leave empty to derive', $body2);
+        $this->assertStringContainsString('automatische Ableitung', $body2, 'C: slug hint de');
+        $this->assertStringNotContainsString('leave empty to derive', $body2, 'D: no en hint');
         // slug-taken error is a translated key
-        $this->assertStringContainsString(
-            'Ein Kapitel mit diesem Slug existiert bereits',
-            t('writing', 'error_slug_taken_chapter')
-        );
+        $this->assertStringContainsString('Ein Kapitel mit diesem Slug existiert bereits', t('writing', 'error_slug_taken_chapter'), 'E: error key de');
         // users.php role labels translated
         $admin = new \Core\UserAdminController($this->db, $this->auth, $view, $csrf);
         $body3 = $admin->index($this->owner)->body();
-        $this->assertStringContainsString('Autor', $body3);
+        $this->assertStringContainsString('Autor', $body3, 'F: role label de');
     }
 
     /**
