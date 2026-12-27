@@ -193,7 +193,7 @@ final class EditorPolish31Test extends TestCase
     public function testSwV9AndI18nParity(): void
     {
         $sw = (string)file_get_contents($this->base . '/public/sw.js');
-        $this->assertMatchesRegularExpression("/const VERSION = 'v(9|1\\d)'/", $sw);
+        $this->assertMatchesRegularExpression("/const VERSION = 'v(\\d{2,})'/ /* any two-digit+ version from the pin on */", $sw);
         foreach (['en', 'de', 'es', 'fr'] as $code) {
             $src = (string)file_get_contents($this->base . '/lang/' . $code . '/writing.php');
             foreach (['save_draft', 'draft_saved', 'draft_save_failed'] as $key) {

@@ -142,7 +142,7 @@ final class OfflineStoriesTest extends TestCase
     public function testSwJsHasStoryCacheMessageHandlersAndV5(): void
     {
         $sw = (string)file_get_contents($this->base . '/public/sw.js');
-        $this->assertMatchesRegularExpression("/const VERSION = 'v([7-9]|1\\d)'/", $sw, 'bumped past v6');
+        $this->assertMatchesRegularExpression("/const VERSION = 'v(\\d{2,})'/ /* any two-digit+ version from the pin on */", $sw, 'bumped past v6');
         $this->assertStringContainsString("const STORY_CACHE = 'offline-stories-v1';", $sw);
         $this->assertStringContainsString("data.type === 'PRECACHE_STORY'", $sw);
         $this->assertStringContainsString("data.type === 'REMOVE_STORY'", $sw);

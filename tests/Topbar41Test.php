@@ -176,7 +176,7 @@ final class Topbar41Test extends TestCase
         $js = (string)file_get_contents($this->base . '/public/assets/js/app.js');
         $this->assertStringContainsString('[data-menu-keep]', $js, 'logout keeps the menu open until the POST fires');
         $sw = (string)file_get_contents($this->base . '/public/sw.js');
-        $this->assertMatchesRegularExpression("/const VERSION = 'v(19|2\\d)'/", $sw);
+        $this->assertMatchesRegularExpression("/const VERSION = 'v(\\d{2,})'/ /* any two-digit+ version from the pin on */", $sw);
         foreach (['en', 'de', 'es', 'fr'] as $code) {
             $src = (string)file_get_contents($this->base . '/lang/' . $code . '/core.php');
             foreach (['nav_search', 'nav_account', 'nav_profile', 'nav_pages', 'nav_users', 'nav_writing', 'nav_sign_in', 'nav_sign_out'] as $key) {

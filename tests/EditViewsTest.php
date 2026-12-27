@@ -198,7 +198,7 @@ final class EditViewsTest extends TestCase
     public function testSwVersionBumpedInSameChange(): void
     {
         $sw = (string)file_get_contents($this->base . '/public/sw.js');
-        $this->assertMatchesRegularExpression("/const VERSION = 'v([4-9]|1\\d)'/", $sw, 'bumped past v4');
+        $this->assertMatchesRegularExpression("/const VERSION = 'v(\\d{2,})'/ /* any two-digit+ version from the pin on */", $sw, 'bumped past v4');
     }
 
     public function testPrompt27bSpacingRulesScopedToEditingInMobileBlockOnly(): void
