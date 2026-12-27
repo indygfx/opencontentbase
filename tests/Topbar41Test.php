@@ -85,13 +85,13 @@ final class Topbar41Test extends TestCase
         $body = $this->renderDashboard($this->admin, '/writing');
         // wordmark: exact spelling, links /writing, brand anchor without underline class rules
         $this->assertStringContainsString('<a class="brand" href="/writing">OpenContenBase</a>', $body);
-        // icon order right-to-left: avatar, pen (writing), page (pages, admin), magnifier
+        // icon order left-to-right (user feedback): search, pages, writing, avatar
         $posAvatar = strpos($body, 'topbar-avatar');
         $posPen = strpos($body, 'href="/writing" aria-current');
         $posPages = strpos($body, 'href="/pages"');
         $posSearch = strpos($body, 'id="nav-search"');
         $this->assertTrue($posAvatar !== false && $posPen !== false && $posPages !== false && $posSearch !== false);
-        $this->assertTrue($posAvatar < $posPen && $posPen < $posPages && $posPages < $posSearch, 'right-to-left order avatar > pen > pages > search');
+        $this->assertTrue($posSearch < $posPages && $posPages < $posPen && $posPen < $posAvatar, 'left-to-right: search < pages < writing < avatar');
         // 3 inline SVG icons, 44px targets via class
         $this->assertSame(3, substr_count($body, '<svg'));
         $this->assertStringContainsString('topbar-icon', $body);
@@ -165,6 +165,10 @@ final class Topbar41Test extends TestCase
         $this->assertStringContainsString('.topbar-icon[aria-current="page"] { color: var(--accent); background: var(--code-bg); }', $css);
         $this->assertStringContainsString('.brand:hover { text-decoration: none; }', $css);
         $this->assertStringContainsString('min-width: 44px;', $css);
+        $this->assertStringContainsString('.topbar-menu .story-menu__entry { justify-content: center; text-align: center; }', $css, 'dropdown entries centered');
+        // no inline CSS in the topbar/dropdown markup - everything via master.css
+        $layout = (string)file_get_contents($this->base . '/templates/layout.php');
+        $this->assertStringNotContainsString('style=', $layout, 'layout.php has zero inline styles');
         $i = strpos($css, ':root');
         $j = strpos($css, '}', $i);
         $outside = substr($css, 0, $i) . substr($css, $j + 1);
@@ -172,7 +176,7 @@ final class Topbar41Test extends TestCase
         $js = (string)file_get_contents($this->base . '/public/assets/js/app.js');
         $this->assertStringContainsString('[data-menu-keep]', $js, 'logout keeps the menu open until the POST fires');
         $sw = (string)file_get_contents($this->base . '/public/sw.js');
-        $this->assertMatchesRegularExpression("/const VERSION = 'v(18|1\\d)'/", $sw);
+        $this->assertMatchesRegularExpression("/const VERSION = 'v(19|2\\d)'/", $sw);
         foreach (['en', 'de', 'es', 'fr'] as $code) {
             $src = (string)file_get_contents($this->base . '/lang/' . $code . '/core.php');
             foreach (['nav_search', 'nav_account', 'nav_profile', 'nav_pages', 'nav_users', 'nav_writing', 'nav_sign_in', 'nav_sign_out'] as $key) {

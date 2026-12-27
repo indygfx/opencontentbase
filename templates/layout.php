@@ -30,7 +30,20 @@
     ?>
     <a class="brand" href="/writing">OpenContenBase</a>
     <nav>
-        <?php if (($user ?? null) !== null): ?>
+        <?php if (($user ?? null) !== null): /* user feedback: visual order left->right = search, pages, writing, avatar */ ?>
+            <button type="button" id="nav-search" class="topbar-icon" aria-disabled="true" aria-label="<?= e(t('core', 'nav_search')) ?>" title="<?= e(t('core', 'nav_search')) ?>">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            </button>
+            <?php if ($user->isAdmin()): ?>
+                <a class="topbar-icon" href="/pages"<?= $navCurrent('pages') ?> aria-label="<?= e(t('core', 'nav_pages')) ?>">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+                    <span class="topbar-label"><?= e(t('core', 'nav_pages')) ?></span>
+                </a>
+            <?php endif; ?>
+            <a class="topbar-icon" href="/writing"<?= $navCurrent('writing') ?> aria-label="<?= e(t('core', 'nav_writing')) ?>">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span class="topbar-label"><?= e(t('core', 'nav_writing')) ?></span>
+            </a>
             <div class="story-menu-wrap topbar-avatar-wrap">
                 <button type="button" class="topbar-avatar" data-dropdown aria-haspopup="true" aria-expanded="false" aria-label="<?= e(t('core', 'nav_account')) ?>">
                     <?php if (($user->avatar() ?? '') !== ''): ?>
@@ -50,19 +63,6 @@
                     </form>
                 </div>
             </div>
-            <a class="topbar-icon" href="/writing"<?= $navCurrent('writing') ?> aria-label="<?= e(t('core', 'nav_writing')) ?>">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                <span class="topbar-label"><?= e(t('core', 'nav_writing')) ?></span>
-            </a>
-            <?php if ($user->isAdmin()): ?>
-                <a class="topbar-icon" href="/pages"<?= $navCurrent('pages') ?> aria-label="<?= e(t('core', 'nav_pages')) ?>">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
-                    <span class="topbar-label"><?= e(t('core', 'nav_pages')) ?></span>
-                </a>
-            <?php endif; ?>
-            <button type="button" id="nav-search" class="topbar-icon" aria-disabled="true" aria-label="<?= e(t('core', 'nav_search')) ?>" title="<?= e(t('core', 'nav_search')) ?>">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            </button>
         <?php else: ?>
             <a href="/login"><?= e(t('core', 'nav_sign_in')) ?></a>
         <?php endif; ?>
