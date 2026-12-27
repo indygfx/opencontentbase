@@ -158,7 +158,9 @@ final class DefaultThemePolishTest extends TestCase
         $this->assertSame(1, substr_count($body, '/writing/p1/graph"'));
         $this->assertSame(1, substr_count($body, '/writing/p1/export"'));
         $this->assertSame(1, substr_count($body, '/writing/p1/setup"'));
-        $this->assertSame(3, substr_count($body, '<a class="story-menu__entry"'), 'exactly the three action links');
+        // prompt 41: the topbar avatar dropdown reuses .story-menu__entry too - count only the header menu
+        $this->assertSame(1, (int)preg_match('/<div class="story-menu" hidden>(.*?)<\/div>/s', $body, $m));
+        $this->assertSame(3, substr_count($m[1] ?? '', '<a class="story-menu__entry"'), 'exactly the three action links');
         $this->assertSame(1, substr_count($body, 'story-menu__switch'), 'plus the offline switch row (prompt 29)');
         // old dashboard locations are gone
         $this->assertStringNotContainsString('dashboard-actions', $body);
