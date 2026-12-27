@@ -274,7 +274,7 @@ final class RelationshipGraphTest extends TestCase
         $this->assertSame(200, $response->status());
         // Without an initialized Translator, t() returns the raw key.
         $this->assertStringContainsString(t('writing', 'graph_empty'), $response->body());
-        $this->assertStringNotContainsString('<svg', $response->body());
+        $this->assertStringNotContainsString('graph-wrap', $response->body()); // prompt 41: page has topbar svgs - scope to the graph area
     }
 
     public function testGraphPageSingleCharacterState(): void
@@ -283,7 +283,7 @@ final class RelationshipGraphTest extends TestCase
         $response = $this->controller->show($this->owner, 'p1');
         $this->assertSame(200, $response->status());
         $this->assertStringContainsString(t('writing', 'graph_single'), $response->body());
-        $this->assertStringContainsString('<svg', $response->body());
+        $this->assertStringContainsString('graph-wrap', $response->body()); // prompt 41: svg lives inside .graph-wrap
     }
 
     public function testGraphPageRendersSvgWithCharactersAndLevels(): void
@@ -293,7 +293,7 @@ final class RelationshipGraphTest extends TestCase
         $this->addRelation('a', 'b', 'friend', 'childhood', 'affection');
         $response = $this->controller->show($this->owner, 'p1');
         $this->assertSame(200, $response->status());
-        $this->assertStringContainsString('<svg', $response->body());
+        $this->assertStringContainsString('graph-wrap', $response->body()); // prompt 41: svg lives inside .graph-wrap
         $this->assertStringContainsString('Jakob · L0', $response->body());
         $this->assertStringContainsString('Lena · L0', $response->body());
         $this->assertStringContainsString('>kind_friend</text>', $response->body());
@@ -306,7 +306,7 @@ final class RelationshipGraphTest extends TestCase
         $this->addCharacter('a', 'jakob', 'Jakob');
         $response = $this->controller->show($this->stranger, 'p1');
         $this->assertSame(404, $response->status());
-        $this->assertStringNotContainsString('<svg', $response->body());
+        $this->assertStringNotContainsString('graph-wrap', $response->body()); // prompt 41: page has topbar svgs - scope to the graph area
     }
 
     public function testGraphPageUnknownStory(): void

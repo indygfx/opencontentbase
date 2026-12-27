@@ -134,7 +134,7 @@ final class RevisionHistoryTest extends TestCase
         // Author column.
         $this->assertStringContainsString('owner', $body);
         // Current badge appears exactly once.
-        $this->assertSame(1, substr_count($body, t('writing', 'history_current')));
+        $this->assertSame(1, substr_count($body, '<span class="badge">' . t('writing', 'history_current') . '</span>')); // prompt 41: bare word also in aria-current
         // Both rows show +/- stats; the newest row shows a dash instead.
         $this->assertSame(1, substr_count($body, '<span class="diffstat-added">'));
     }
