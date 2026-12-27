@@ -104,7 +104,13 @@ body { font-family: var(--font-body); color: var(--ink); margin: 0; background: 
 .topbar-icon { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-width: 44px; min-height: 44px; padding: 0 0.35rem; box-sizing: border-box; border: none; background: transparent; color: var(--topbar-ink); text-decoration: none; cursor: pointer; border-radius: 4px; font: inherit; }
 .topbar-icon svg { display: block; }
 .topbar-icon[aria-current="page"] { color: var(--accent); background: var(--code-bg); } /* active section: accent + tint, variables only */
-.topbar-icon[aria-disabled="true"] { opacity: 0.55; cursor: default; } /* inert search placeholder */
+/* prompt 42: search needs the server - hidden in offline mode like other write affordances */
+body.is-offline #nav-search { display: none; }
+.search-result { padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.search-result:last-child { border-bottom: none; }
+.search-result h2 { font-size: 1.05rem; margin: 0 0 0.25rem; }
+.search-snippet { margin: 0.25rem 0 0; color: var(--ink); }
+.search-snippet mark { background: var(--code-bg); color: var(--ink); border-radius: 2px; padding: 0 0.1rem; }
 .topbar-avatar { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: none; background: transparent; cursor: pointer; border-radius: 50%; }
 .topbar-avatar .avatar { width: 32px; height: 32px; font-size: 0.75rem; border-color: var(--line); }
 .topbar-avatar-wrap { position: relative; }

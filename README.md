@@ -350,6 +350,36 @@ Profile/Users/Logout -> logout works -> re-login -> pages icon -> /pages with
 "New page" button there -> magnifier visible and clearly inert. Non-admin: no
 pages icon, no Users item. Without avatar image: initials circle shows.
 
+## Full-text search (prompt 42)
+
+- **Page-based, not fancy:** the topbar magnifier (`#nav-search`) links to
+  `GET /search` - a dedicated page with a search form on top and results below.
+  GET form => searches are bookmarkable and back-button friendly. No overlay,
+  no live-as-you-type. Hidden under `body.is-offline` (needs the server).
+- **Technology decision (deliberate):** LIKE-based search, NOT FTS5 - private
+  app, small text volume, zero index-sync complexity. **Upgrade path:** if the
+  data volume ever grows, migrate to SQLite FTS5 (documented here, not built).
+- **Scope:** all texts of the user's own projects (owner or member): chapter
+  texts (latest revision), synopsis titles + summaries, project idea and short
+  description. Characters/backgrounds are deliberately NOT covered yet
+  (candidates for a later prompt).
+- **Query semantics:** whitespace-split, ALL terms must match (AND). LIKE
+  wildcards in the input (`%`, `_`, `\`) are escaped with `ESCAPE '\'` - a
+  query can never inject wildcard semantics. **Case folding limitation:**
+  SQLite LIKE is case-insensitive for ASCII only; non-ASCII case variants
+  (e.g. German umlauts) may not match. **Limit:** max 50 results with a
+  "showing the first 50" hint.
+- **Result anatomy:** linked title (chapter view / outline view / project
+  page), story name for context, type badge (i18n), an escaped context snippet
+  (~±80 chars around the first match) with the terms wrapped in `<mark>`.
+  Highlighting happens on the escaped snippet only - never raw HTML injection.
+
+**Manual phone checklist:** tap the magnifier -> search page opens, keyboard
+up -> type a word from a chapter -> results below, term highlighted -> tap a
+result -> lands on the chapter -> back -> two-word phrase (both terms in one
+chapter) -> hit -> nonexistent term -> friendly empty state -> airplane mode ->
+magnifier hidden.
+
 ## Architecture
 
 - **Generic content objects**: `content_objects` (UUID, `type`, `slug`) instead of a fixed `pages` table in the core; modules bring their own tables.

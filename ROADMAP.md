@@ -227,6 +227,12 @@ admin-only, inert #nav-search placeholder), avatar image or initials circle,
 aria-current active states via variables, New page moved out of all menus into
 the pages list. SW v19.
 
+**Done:** prompt 42 - full-text search page GET /search (LIKE-based, NOT FTS5 -
+FTS5 is the documented upgrade path), multi-term AND with escaped wildcards,
+scope = own/member project texts (chapters, synopses, idea, blurb), 50-result
+limit, escaped snippets with <mark>, topbar #nav-search wired + offline-hidden.
+SW v21.
+
 **Done:** prompt 24 - story header shows the sharing avatar stack next to the
 title (same partial/mechanics as the overview; links to setup for the owner,
 no stack without members) and users can upload their own avatar on `/profile`

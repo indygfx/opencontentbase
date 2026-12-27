@@ -15,7 +15,7 @@
    VERSION keys are deleted. The app shows an "update available" toast
    (app.js listens for updatefound/controllerchange). */
 
-const VERSION = 'v20'; // prompt 41 follow-up (icon order search/pages/writing/user, centered dropdown)
+const VERSION = 'v21'; // prompt 42 (full-text search page /search, LIKE-based)
 const STATIC_CACHE = 'ocb-static-' + VERSION;
 const PAGE_CACHE = 'ocb-pages-' + VERSION;
 const OFFLINE_URL = '/offline.html';

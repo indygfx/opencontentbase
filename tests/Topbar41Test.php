@@ -105,7 +105,7 @@ final class Topbar41Test extends TestCase
         // initials circle (no avatar image): first two letters uppercase
         $this->assertStringContainsString('>AL<', $body, 'initials circle for alice');
         // search placeholder inert with hook + title
-        $this->assertStringContainsString('aria-disabled="true"', $body);
+        $this->assertStringContainsString('<a href="/search" id="nav-search"', $body, 'hook wired to /search (prompt 42)');
         $this->assertStringContainsString('title="Search"', $body);
         // active state: writing highlighted on /writing
         $this->assertStringContainsString('href="/writing" aria-current="page"', $body);

@@ -23,6 +23,7 @@ final class WritingModule implements ModuleInterface
     private StoryImportController $import;
     private GraphController $graph;
     private RevisionController $revisions;
+    private SearchController $search;
 
     public function __construct(
         Database $db,
@@ -43,6 +44,7 @@ final class WritingModule implements ModuleInterface
         $this->import = new StoryImportController($db, $view, $csrf);
         $this->graph = new GraphController($db, $view, $csrf, $this->access, new CharacterMentions($db), $this->relationships);
         $this->revisions = new RevisionController($db, $view, $csrf, $this->access);
+        $this->search = new SearchController($db, $view, $csrf, $this->access);
     }
 
     public function id(): string
@@ -59,6 +61,7 @@ final class WritingModule implements ModuleInterface
         $bg = $this->backgrounds;
         $rel = $this->relationships;
         $routes = [
+            ['method' => 'GET', 'pattern' => '/search', 'handler' => fn ($params, $user) => $this->search->show($user), 'roles' => ['user']],
             ['method' => 'GET', 'pattern' => '/writing', 'handler' => fn ($params, $user) => $c->index($user), 'roles' => ['user']],
             ['method' => 'POST', 'pattern' => '/writing', 'handler' => fn ($params, $user) => $c->store($user), 'roles' => ['user']],
             ['method' => 'GET', 'pattern' => '/writing/{id}', 'handler' => fn ($params, $user) => $c->show($user, $params['id']), 'roles' => ['user']],
