@@ -20,6 +20,12 @@ class Avatar
     public static ?string $basePathOverride = null;
 
     /** First letters of the name parts, max 2 chars, uppercased. */
+    /** prompt 41: topbar avatar substitute - first TWO letters of the username, uppercase */
+    public static function initialsTwo(string $username): string
+    {
+        return mb_strtoupper(mb_substr(trim($username), 0, 2));
+    }
+
     public static function initials(string $username): string
     {
         $parts = preg_split('/[\s_\-.]+/', trim($username)) ?: [];

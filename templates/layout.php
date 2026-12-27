@@ -33,7 +33,11 @@
         <?php if (($user ?? null) !== null): ?>
             <div class="story-menu-wrap topbar-avatar-wrap">
                 <button type="button" class="topbar-avatar" data-dropdown aria-haspopup="true" aria-expanded="false" aria-label="<?= e(t('core', 'nav_account')) ?>">
-                    <?= avatar_tag($user->username(), $user->id(), $user->avatar()) ?>
+                    <?php if (($user->avatar() ?? '') !== ''): ?>
+                        <?= avatar_tag($user->username(), $user->id(), $user->avatar()) ?>
+                    <?php else: ?>
+                        <span class="avatar avatar-tone-1" aria-hidden="true"><?= e(\Core\Avatar::initialsTwo($user->username())) ?></span>
+                    <?php endif; ?>
                 </button>
                 <div class="story-menu topbar-menu" hidden>
                     <a class="story-menu__entry" href="/profile"<?= $navCurrent('profile') ?>><?= e(t('core', 'nav_profile')) ?></a>

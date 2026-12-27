@@ -101,8 +101,9 @@ final class TopbarAvatarTest extends TestCase
     {
         $topbar = $this->topbar($this->renderLayout($this->user));
         // decorative initials circle inside the profile link, before the username text
+        // prompt 41: initials circle sits inside the avatar dropdown button (first TWO letters)
         $this->assertMatchesRegularExpression(
-            '/<a href="\/profile" class="topbar-user"><span class="avatar avatar-tone-\d+" aria-hidden="true">A<\/span> alice<\/a>/',
+            '/<button type="button" class="topbar-avatar"[^>]*><span class="avatar avatar-tone-\d+" aria-hidden="true">AL<\/span><\/button>/',
             $topbar
         );
     }
@@ -114,10 +115,11 @@ final class TopbarAvatarTest extends TestCase
         $this->db->run("UPDATE users SET avatar = 'u1.png' WHERE id = 'u1'");
         $user = User::fromRow($this->db->one('SELECT id, username, role, language, theme, avatar FROM users WHERE id = ?', ['u1']));
         $topbar = $this->topbar($this->renderLayout($user));
+        // prompt 41: avatar image inside the dropdown button
         $this->assertMatchesRegularExpression(
-            '/<img class="avatar avatar-img" src="\/avatars\/u1\?v=\d+" alt="" aria-hidden="true" loading="lazy"> alice<\/a>/',
+            '/<button type="button" class="topbar-avatar"[^>]*><img class="avatar avatar-img" src="\/avatars\/u1\?v=\d+" alt="" aria-hidden="true" loading="lazy"><\/button>/',
             $topbar,
-            'uploaded avatar renders as decorative img (alt empty) before the username'
+            'uploaded avatar renders as decorative img inside the avatar button'
         );
     }
 
