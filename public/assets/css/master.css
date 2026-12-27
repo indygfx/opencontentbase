@@ -109,6 +109,8 @@ body { font-family: var(--font-body); color: var(--ink); margin: 0; background: 
 .topbar-avatar .avatar { width: 32px; height: 32px; font-size: 0.75rem; border-color: var(--line); }
 .topbar-avatar-wrap { position: relative; }
 .topbar-menu { min-width: 12rem; }
+/* user feedback: dropdown entries are CENTERED (text and logout button alike) */
+.topbar-menu .story-menu__entry { justify-content: center; text-align: center; }
 .story-menu__logout { width: 100%; background: transparent; border: none; text-align: left; font: inherit; cursor: pointer; }
 main { max-width: 52rem; margin: 1.5rem auto; padding: 0 1rem; }
 main a { color: var(--link); }
