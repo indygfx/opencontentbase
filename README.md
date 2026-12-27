@@ -320,6 +320,35 @@ slider too.
 arrows sit above each other, hold-to-repeat works; a formatted synopsis
 (bold/list) renders in chapter view and outline; reading text breathes
 like the editor text (360px + desktop).
+## Topbar (prompt 41)
+
+- **ONE row on every viewport** (mobile/PWA ≤480px included: icons only, labels
+  hidden, no stacking/wrapping): wordmark **OpenContenBase** left (brand anchor
+  to `/writing`, never underlined), right-aligned icon cluster from right to
+  left: **avatar/account dropdown, pen (Writing), page (Pages, admin only),
+  magnifier (search placeholder)**. Anonymous: wordmark + Sign in only.
+- All icons are inline SVG (currentColor) in 44px targets with aria-labels.
+  Desktop shows Writing/Pages as text + icon; mobile shows icons only.
+- **Avatar dropdown** (existing `data-dropdown` mechanism, right-aligned under
+  the avatar, 44px items): avatar image if present (`/avatars/{id}?v=`),
+  otherwise a CSS initials circle (first two letters, uppercase). Items:
+  Profile (/profile), Users (/users, admin only), Logout (POST /logout with
+  `data-menu-keep` stopPropagation so the menu stays open until the POST fires).
+- **Search placeholder:** `#nav-search` button is INERT (aria-disabled, title
+  = `nav_search` key). Stable hook for the upcoming search prompt: the element
+  id **`nav-search`** - wire it there without markup changes. No search route
+  exists yet.
+- **Active state:** `aria-current="page"` on the matching icon (Writing for
+  /writing*, Pages for /pages*, Users for /users*, Profile for /profile*),
+  styled with variables (accent color + code-bg tint).
+- **"New page" left every menu** - creating a page works via the button inside
+  the pages list view (same pattern as "new novel" in Writing).
+
+**Manual phone checklist (admin):** ONE row at 360px (wordmark left, 4 icons
+right) -> tap pen -> Writing, pen highlighted -> tap avatar -> dropdown
+Profile/Users/Logout -> logout works -> re-login -> pages icon -> /pages with
+"New page" button there -> magnifier visible and clearly inert. Non-admin: no
+pages icon, no Users item. Without avatar image: initials circle shows.
 
 ## Architecture
 

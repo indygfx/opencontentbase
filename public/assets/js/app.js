@@ -257,6 +257,17 @@
     }
 
     document.querySelectorAll('[data-dropdown]').forEach(function (btn) {
+        var menu0 = menuOf(btn);
+        if (menu0 !== null) {
+            // prompt 41: [data-menu-keep] controls (e.g. the logout POST in the
+            // avatar dropdown) must not trigger the outside-click close before
+            // their action fires - same stopPropagation discipline as the offline switch
+            menu0.addEventListener('click', function (ev) {
+                if (ev.target.closest('[data-menu-keep]') !== null) {
+                    ev.stopPropagation();
+                }
+            });
+        }
         btn.addEventListener('click', function (ev) {
             ev.stopPropagation();
             var menu = menuOf(btn);

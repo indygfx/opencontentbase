@@ -1,9 +1,7 @@
 <?php
 // English (default/fallback) - core UI. Keys are flat and domain-scoped; new languages: copy this folder, translate the values, keep the keys.
 return [
-    'brand' => 'ContentBase',
     'nav_pages' => 'Pages',
-    'nav_new_page' => 'New page',
     'nav_users' => 'Users',
     'nav_writing' => 'Writing',
     'nav_sign_in' => 'Sign in',
@@ -85,4 +83,7 @@ return [
     'role_user' => 'user',
     'role_editor' => 'editor',
     'role_admin' => 'admin',
+    'nav_search' => 'Search',
+    'nav_account' => 'Account',
+    'nav_profile' => 'Profile',
 ];

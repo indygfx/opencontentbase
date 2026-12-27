@@ -1,9 +1,7 @@
 <?php
 // Deutsch - Kern-UI.
 return [
-    'brand' => 'ContentBase',
     'nav_pages' => 'Seiten',
-    'nav_new_page' => 'Neue Seite',
     'nav_users' => 'Benutzer',
     'nav_writing' => 'Schreiben',
     'nav_sign_in' => 'Anmelden',
@@ -85,4 +83,7 @@ return [
     'role_user' => 'Benutzer',
     'role_editor' => 'Autor',
     'role_admin' => 'Admin',
+    'nav_search' => 'Suche',
+    'nav_account' => 'Konto',
+    'nav_profile' => 'Profil',
 ];

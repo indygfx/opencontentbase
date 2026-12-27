@@ -220,6 +220,13 @@ stacked vertically (44px stepper), synopsis summary renders safe markdown in
 the chapter view (slider stays plain), unified --prose-line-height: 1.8 for
 editor prose + reading views. SW v18.
 
+**Done:** prompt 41 - topbar redesign: one row everywhere (icons only <=480px),
+wordmark OpenContenBase -> /writing without underline, icon cluster (avatar
+dropdown with admin-gated Users + data-menu-keep logout POST, pen, pages
+admin-only, inert #nav-search placeholder), avatar image or initials circle,
+aria-current active states via variables, New page moved out of all menus into
+the pages list. SW v19.
+
 **Done:** prompt 24 - story header shows the sharing avatar stack next to the
 title (same partial/mechanics as the overview; links to setup for the owner,
 no stack without members) and users can upload their own avatar on `/profile`

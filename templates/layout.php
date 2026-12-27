@@ -19,20 +19,46 @@
 </head>
 <body<?= ($bodyClass ?? '') !== '' ? ' class="' . e($bodyClass) . '"' : '' ?> data-session-expired="<?= e(t("core", "session_expired")) ?>" data-update-available="<?= e(t('core', 'update_available')) ?>" data-reload-now="<?= e(t('core', 'reload_now')) ?>">
 <header class="topbar">
-    <a class="brand" href="/"><?= e(t('core', 'brand')) ?></a>
+    <?php
+    // prompt 41: active section for aria-current (Writing /writing*, Pages /pages*, Users /users*, Profile /profile*)
+    $navPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+    $navSection = str_starts_with($navPath, '/writing') ? 'writing'
+        : (str_starts_with($navPath, '/pages') ? 'pages'
+        : (str_starts_with($navPath, '/users') ? 'users'
+        : (str_starts_with($navPath, '/profile') ? 'profile' : '')));
+    $navCurrent = static fn (string $section): string => $navSection === $section ? ' aria-current="page"' : '';
+    ?>
+    <a class="brand" href="/writing">OpenContenBase</a>
     <nav>
         <?php if (($user ?? null) !== null): ?>
+            <div class="story-menu-wrap topbar-avatar-wrap">
+                <button type="button" class="topbar-avatar" data-dropdown aria-haspopup="true" aria-expanded="false" aria-label="<?= e(t('core', 'nav_account')) ?>">
+                    <?= avatar_tag($user->username(), $user->id(), $user->avatar()) ?>
+                </button>
+                <div class="story-menu topbar-menu" hidden>
+                    <a class="story-menu__entry" href="/profile"<?= $navCurrent('profile') ?>><?= e(t('core', 'nav_profile')) ?></a>
+                    <?php if ($user->isAdmin()): ?>
+                        <a class="story-menu__entry" href="/users"<?= $navCurrent('users') ?>><?= e(t('core', 'nav_users')) ?></a>
+                    <?php endif; ?>
+                    <form class="inline" method="post" action="/logout" data-menu-keep>
+                        <?= ($csrf ?? null) !== null ? $csrf->field() : '' ?>
+                        <button type="submit" class="story-menu__entry story-menu__logout"><?= e(t('core', 'nav_sign_out')) ?></button>
+                    </form>
+                </div>
+            </div>
+            <a class="topbar-icon" href="/writing"<?= $navCurrent('writing') ?> aria-label="<?= e(t('core', 'nav_writing')) ?>">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span class="topbar-label"><?= e(t('core', 'nav_writing')) ?></span>
+            </a>
             <?php if ($user->isAdmin()): ?>
-                <a href="/pages"><?= e(t('core', 'nav_pages')) ?></a>
-                <a href="/pages/new"><?= e(t('core', 'nav_new_page')) ?></a>
-                <a href="/users"><?= e(t('core', 'nav_users')) ?></a>
+                <a class="topbar-icon" href="/pages"<?= $navCurrent('pages') ?> aria-label="<?= e(t('core', 'nav_pages')) ?>">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+                    <span class="topbar-label"><?= e(t('core', 'nav_pages')) ?></span>
+                </a>
             <?php endif; ?>
-            <a href="/writing"><?= e(t('core', 'nav_writing')) ?></a>
-            <a href="/profile" class="topbar-user"><?= avatar_tag($user->username(), $user->id(), $user->avatar(), true) ?> <?= e($user->username()) ?></a>
-            <form class="inline" method="post" action="/logout">
-                <?= ($csrf ?? null) !== null ? $csrf->field() : '' ?>
-                <button type="submit"><?= e(t('core', 'nav_sign_out')) ?></button>
-            </form>
+            <button type="button" id="nav-search" class="topbar-icon" aria-disabled="true" aria-label="<?= e(t('core', 'nav_search')) ?>" title="<?= e(t('core', 'nav_search')) ?>">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            </button>
         <?php else: ?>
             <a href="/login"><?= e(t('core', 'nav_sign_in')) ?></a>
         <?php endif; ?>

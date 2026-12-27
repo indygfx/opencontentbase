@@ -1,9 +1,7 @@
 <?php
 // Français - UI principale.
 return [
-    'brand' => 'ContentBase',
     'nav_pages' => 'Pages',
-    'nav_new_page' => 'Nouvelle page',
     'nav_users' => 'Utilisateurs',
     'nav_writing' => 'Écriture',
     'nav_sign_in' => 'Se connecter',
@@ -85,4 +83,7 @@ return [
     'role_user' => 'utilisateur',
     'role_editor' => 'éditeur',
     'role_admin' => 'admin',
+    'nav_search' => 'Rechercher',
+    'nav_account' => 'Compte',
+    'nav_profile' => 'Profil',
 ];
