@@ -103,7 +103,7 @@ final class TopbarAvatarTest extends TestCase
         // decorative initials circle inside the profile link, before the username text
         // prompt 41: initials circle sits inside the avatar dropdown button (first TWO letters)
         $this->assertMatchesRegularExpression(
-            '/<button type="button" class="topbar-avatar"[^>]*><span class="avatar avatar-tone-\d+" aria-hidden="true">AL<\/span><\/button>/',
+            '/<button type="button" class="topbar-avatar"[^>]*>\s*<span class="avatar avatar-tone-\d+" aria-hidden="true">AL<\/span>\s*<\/button>/',
             $topbar
         );
     }
@@ -117,20 +117,21 @@ final class TopbarAvatarTest extends TestCase
         $topbar = $this->topbar($this->renderLayout($user));
         // prompt 41: avatar image inside the dropdown button
         $this->assertMatchesRegularExpression(
-            '/<button type="button" class="topbar-avatar"[^>]*><img class="avatar avatar-img" src="\/avatars\/u1\?v=\d+" alt="" aria-hidden="true" loading="lazy"><\/button>/',
+            '/<button type="button" class="topbar-avatar"[^>]*>\s*<img class="avatar avatar-img" src="\/avatars\/u1\?v=\d+" alt="" aria-hidden="true" loading="lazy">\s*<\/button>/',
             $topbar,
             'uploaded avatar renders as decorative img inside the avatar button'
         );
     }
 
-    public function testAvatarIsHiddenBelow480pxAndTopbarWrapRulesIntact(): void
+    public function testOneRowTopbarBelow480pxAndTargetsIntact(): void
     {
+        // prompt 41: the topbar is ONE row on phones now - no stacking, labels hidden, avatar stays
         $css = (string)file_get_contents($this->base . '/public/assets/css/master.css');
         $phone = substr($css, (int)strpos($css, '@media (max-width: 480px)'));
-        $this->assertStringContainsString('.topbar-user .avatar { display: none; }', $phone, 'avatar hidden on phones (wrapped topbar keeps 44px targets)');
-        // F1 discipline: topbar still wraps/stacks, nav links keep 44px
-        $this->assertStringContainsString('.topbar { flex-direction: column; align-items: flex-start; }', $phone);
+        $this->assertStringContainsString('.topbar-label { display: none; }', $phone, 'mobile: icons only');
+        $this->assertStringNotContainsString('flex-direction: column; align-items: flex-start;', $phone, 'no stacking anymore');
+        $this->assertStringContainsString('flex-wrap: nowrap;', $css, 'topbar never wraps');
         $this->assertMatchesRegularExpression('/\.topbar nav a \{[^}]*min-height: 44px;/', $css);
-        $this->assertStringContainsString('.topbar-user { display: inline-flex; align-items: center; gap: 0.4rem; }', $css);
+        $this->assertStringContainsString('.topbar-icon { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-width: 44px; min-height: 44px;', $css);
     }
 }
