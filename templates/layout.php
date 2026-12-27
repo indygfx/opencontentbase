@@ -34,7 +34,7 @@
             <div class="story-menu-wrap topbar-avatar-wrap">
                 <button type="button" class="topbar-avatar" data-dropdown aria-haspopup="true" aria-expanded="false" aria-label="<?= e(t('core', 'nav_account')) ?>">
                     <?php if (($user->avatar() ?? '') !== ''): ?>
-                        <?= avatar_tag($user->username(), $user->id(), $user->avatar()) ?>
+                        <?= avatar_tag($user->username(), $user->id(), $user->avatar(), true) ?>
                     <?php else: ?>
                         <span class="avatar avatar-tone-1" aria-hidden="true"><?= e(\Core\Avatar::initialsTwo($user->username())) ?></span>
                     <?php endif; ?>
