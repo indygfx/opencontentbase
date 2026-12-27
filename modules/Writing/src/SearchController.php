@@ -99,7 +99,7 @@ final class SearchController
 
         $results = [];
         // chapters: latest revision body + title (synopsis title via COALESCE)
-        [$where, $params] = $like(['body', 'title']);
+        [$where, $params] = $like(['r.body', 'COALESCE(s.title, o.slug)']);
         $rows = $this->db->all(
             "SELECT c.id, c.slug, COALESCE(s.title, o.slug) AS title, COALESCE(r.body, '') AS body,
                     c.project_id, p.title AS project_title
