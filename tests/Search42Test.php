@@ -89,8 +89,7 @@ final class Search42Test extends TestCase
     public function testFindsChapterSynopsisTitleAndIdea(): void
     {
         $body = $this->search('dragon');
-        $this->assertStringContainsString('3 results', $body);
-        // chapter (body), outline (title + summary), idea + description -> dragon appears in 4 spots; count >= 3 distinct objects
+        $this->assertStringContainsString('4 results', $body); // chapter + outline + idea + description
         $this->assertStringContainsString('search-result', $body);
         $this->assertStringContainsString('<mark>dragon</mark>', $body, 'term highlighted with <mark>');
         $this->assertStringContainsString('/writing/p1/chapters/ch1', $body, 'chapter result links to chapter view');
