@@ -198,7 +198,7 @@ final class PolishSession30Test extends TestCase
     public function testSwVersionV8AndI18nParity(): void
     {
         $sw = (string)file_get_contents($this->base . '/public/sw.js');
-        $this->assertMatchesRegularExpression("/const VERSION = 'v(\\d{2,})'/ /* any two-digit+ version from the pin on */", $sw);
+        $this->assertMatchesRegularExpression("/const VERSION = 'v(\\d{2,})'/", $sw);
         foreach (['en', 'de', 'es', 'fr'] as $code) {
             $src = (string)file_get_contents($this->base . '/lang/' . $code . '/writing.php');
             $this->assertStringContainsString("'show_more'", $src, $code);

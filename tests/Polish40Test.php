@@ -220,6 +220,6 @@ final class Polish40Test extends TestCase
     public function testSwV18(): void
     {
         $sw = (string)file_get_contents($this->base . '/public/sw.js');
-        $this->assertMatchesRegularExpression("/const VERSION = 'v(\\d{2,})'/ /* any two-digit+ version from the pin on */", $sw);
+        $this->assertMatchesRegularExpression("/const VERSION = 'v(\\d{2,})'/", $sw);
     }
 }

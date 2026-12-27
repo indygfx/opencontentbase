@@ -172,7 +172,7 @@ final class SessionExpiry32Test extends TestCase
     public function testSwSessionCheckNetworkOnlyAndV10(): void
     {
         $sw = (string)file_get_contents($this->base . '/public/sw.js');
-        $this->assertMatchesRegularExpression("/const VERSION = 'v(\\d{2,})'/ /* any two-digit+ version from the pin on */", $sw);
+        $this->assertMatchesRegularExpression("/const VERSION = 'v(\\d{2,})'/", $sw);
         $pos = strpos($sw, "path === '/session-check'");
         $this->assertNotFalse($pos);
         $this->assertLessThan(strpos($sw, 'ASSET_PREFIX) === 0'), $pos, 'session-check passthrough before any caching branch');

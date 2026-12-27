@@ -273,7 +273,7 @@ final class Reorder36Test extends TestCase
     public function testSwV16AndI18nParityWithRemovedKeys(): void
     {
         $sw = (string)file_get_contents($this->base . '/public/sw.js');
-        $this->assertMatchesRegularExpression("/const VERSION = 'v(\\d{2,})'/ /* any two-digit+ version from the pin on */", $sw);
+        $this->assertMatchesRegularExpression("/const VERSION = 'v(\\d{2,})'/", $sw);
         $counts = [];
         foreach (['en', 'de', 'es', 'fr'] as $code) {
             $src = (string)file_get_contents($this->base . '/lang/' . $code . '/writing.php');
